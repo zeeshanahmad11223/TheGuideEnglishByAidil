@@ -1,0 +1,2292 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Guide English by Aidil — Grammar, Oxford Translation & Exam Hub</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Merriweather for Editorial/Academic look -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Merriweather:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <!-- Font Awesome for crisp academic icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            serif: ['Merriweather', 'serif'],
+          },
+          colors: {
+            navy: {
+              900: '#0B192C',
+              800: '#132743',
+              700: '#1E3A5F',
+            },
+            emerald: {
+              600: '#059669',
+              700: '#047857',
+            },
+            gold: {
+              400: '#FBBF24',
+              500: '#D97706',
+              100: '#FEF3C7',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Custom scrollbar and subtle utilities */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #f1f5f9; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+    .fade-in { animation: fadeIn 0.28s ease-out forwards; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased min-h-screen flex flex-col">
+
+  <!-- Toast Notification Container (Replaces alert) -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- Custom Confirmation Modal (Replaces confirm) -->
+  <div id="confirm-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-md w-full p-6 border border-slate-200 fade-in">
+      <div class="flex items-center gap-3 mb-3">
+        <div class="w-10 h-10 rounded-full bg-amber-100 text-amber-600 flex items-center justify-center shrink-0">
+          <i class="fa-solid fa-triangle-exclamation text-lg"></i>
+        </div>
+        <h3 id="confirm-title" class="text-lg font-bold text-slate-900">Confirm Action</h3>
+      </div>
+      <p id="confirm-message" class="text-slate-600 text-sm mb-6 leading-relaxed">Are you sure you want to proceed?</p>
+      <div class="flex justify-end gap-3">
+        <button id="confirm-cancel-btn" class="px-4 py-2.5 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-100 transition">Cancel</button>
+        <button id="confirm-ok-btn" class="px-4 py-2.5 rounded-xl text-sm font-semibold bg-rose-600 text-white hover:bg-rose-700 shadow-sm transition">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- HEADER & NAVIGATION -->
+  <header class="bg-navy-900 text-white sticky top-0 z-40 shadow-lg border-b border-navy-700">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 md:h-20">
+        <!-- Brand Logo -->
+        <button onclick="navigate('home')" class="flex items-center gap-3 text-left group focus:outline-none">
+          <div class="w-10 h-10 md:w-11 md:h-11 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-700 flex items-center justify-center shadow-md border border-emerald-400/30 group-hover:scale-105 transition">
+            <i class="fa-solid fa-book-open-reader text-white text-lg md:text-xl"></i>
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="font-serif font-bold text-base sm:text-lg md:text-xl tracking-tight text-white">The Guide English</span>
+              <span class="hidden sm:inline-block text-[10px] uppercase tracking-wider font-bold px-2 py-0.5 rounded-full bg-gold-500/20 text-gold-400 border border-gold-400/30">by Aidil</span>
+            </div>
+            <p class="text-[11px] text-slate-300 hidden sm:block">Grammar • Oxford Translation • Exam Mastery</p>
+          </div>
+        </button>
+
+        <!-- Desktop Navigation -->
+        <nav class="hidden lg:flex items-center gap-1" id="desktop-nav">
+          <button data-nav="home" onclick="navigate('home')" class="nav-btn px-3.5 py-2 rounded-xl text-sm font-medium transition flex items-center gap-2">
+            <i class="fa-solid fa-house text-xs"></i> Home
+          </button>
+          <button data-nav="grammar" onclick="navigate('grammar')" class="nav-btn px-3.5 py-2 rounded-xl text-sm font-medium transition flex items-center gap-2">
+            <i class="fa-solid fa-spell-check text-xs"></i> Grammar Notes
+          </button>
+          <button data-nav="translation" onclick="navigate('translation')" class="nav-btn px-3.5 py-2 rounded-xl text-sm font-medium transition flex items-center gap-2">
+            <i class="fa-solid fa-language text-xs"></i> Oxford Translation
+          </button>
+          <button data-nav="quiz" onclick="navigate('quiz')" class="nav-btn px-3.5 py-2 rounded-xl text-sm font-medium transition flex items-center gap-2">
+            <i class="fa-solid fa-circle-question text-xs"></i> Practice Quiz
+          </button>
+          <button data-nav="test" onclick="navigate('test')" class="nav-btn px-3.5 py-2 rounded-xl text-sm font-medium transition flex items-center gap-2">
+            <i class="fa-solid fa-stopwatch text-xs"></i> Full Mock Test
+          </button>
+          <div class="h-5 w-px bg-navy-700 mx-1"></div>
+          <button data-nav="admin" onclick="navigate('admin')" class="nav-btn px-3.5 py-2 rounded-xl text-sm font-semibold transition flex items-center gap-2 border border-gold-400/40 bg-navy-800 hover:bg-navy-700 text-gold-400">
+            <i id="header-admin-icon" class="fa-solid fa-lock text-xs"></i> Admin Panel
+          </button>
+        </nav>
+
+        <!-- Mobile Menu Button -->
+        <div class="flex items-center gap-2 lg:hidden">
+          <button onclick="navigate('admin')" class="p-2.5 rounded-xl bg-navy-800 text-gold-400 border border-gold-400/30 text-xs font-semibold flex items-center gap-1.5">
+            <i id="mobile-admin-icon" class="fa-solid fa-lock"></i>
+            <span class="hidden xs:inline">Admin</span>
+          </button>
+          <button id="mobile-menu-toggle" onclick="toggleMobileMenu()" class="p-2.5 rounded-xl text-slate-200 hover:bg-navy-800 focus:outline-none">
+            <i class="fa-solid fa-bars text-xl"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-navy-800 border-t border-navy-700 px-4 pt-2 pb-4 space-y-1">
+      <button data-nav="home" onclick="navigate('home'); toggleMobileMenu()" class="mobile-nav-btn w-full text-left px-4 py-3 rounded-xl text-sm font-medium flex items-center gap-3">
+        <i class="fa-solid fa-house w-4"></i> Home
+      </button>
+      <button data-nav="grammar" onclick="navigate('grammar'); toggleMobileMenu()" class="mobile-nav-btn w-full text-left px-4 py-3 rounded-xl text-sm font-medium flex items-center gap-3">
+        <i class="fa-solid fa-spell-check w-4"></i> Grammar Notes
+      </button>
+      <button data-nav="translation" onclick="navigate('translation'); toggleMobileMenu()" class="mobile-nav-btn w-full text-left px-4 py-3 rounded-xl text-sm font-medium flex items-center gap-3">
+        <i class="fa-solid fa-language w-4"></i> Oxford Translation
+      </button>
+      <button data-nav="quiz" onclick="navigate('quiz'); toggleMobileMenu()" class="mobile-nav-btn w-full text-left px-4 py-3 rounded-xl text-sm font-medium flex items-center gap-3">
+        <i class="fa-solid fa-circle-question w-4"></i> Practice Quiz
+      </button>
+      <button data-nav="test" onclick="navigate('test'); toggleMobileMenu()" class="mobile-nav-btn w-full text-left px-4 py-3 rounded-xl text-sm font-medium flex items-center gap-3">
+        <i class="fa-solid fa-stopwatch w-4"></i> Full Mock Test
+      </button>
+      <button data-nav="admin" onclick="navigate('admin'); toggleMobileMenu()" class="mobile-nav-btn w-full text-left px-4 py-3 rounded-xl text-sm font-semibold text-gold-400 flex items-center gap-3">
+        <i class="fa-solid fa-shield-halved w-4"></i> Admin Panel
+      </button>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT VIEWPORT -->
+  <main class="flex-grow">
+
+    <!-- ==================== 1. HOME / HERO SECTION ==================== -->
+    <section id="view-home" class="view-section fade-in">
+      <!-- Academic Hero Banner -->
+      <div class="bg-gradient-to-br from-navy-900 via-navy-800 to-navy-900 text-white relative overflow-hidden">
+        <div class="absolute inset-0 opacity-10 pointer-events-none" style="background-image: radial-gradient(#fbbf24 1px, transparent 1px); background-size: 24px 24px;"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 md:py-20 relative z-10">
+          <div class="max-w-3xl">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-600/20 border border-emerald-400/30 text-emerald-300 text-xs font-semibold uppercase tracking-wider mb-6">
+              <i class="fa-solid fa-graduation-cap"></i> Complete Academic & Competitive English Portal
+            </div>
+            <h1 class="font-serif text-3xl sm:text-4xl md:text-5xl font-bold leading-tight mb-5">
+              Master English Grammar &amp; Translation with <span class="text-gold-400">Aidil</span>
+            </h1>
+            <p class="text-slate-300 text-base sm:text-lg leading-relaxed mb-8">
+              Your structured, all-in-one learning hub featuring crystal-clear English Grammar rules, interactive <strong class="text-white">Oxford Current English Translation</strong> drills, topic-wise practice quizzes, and timed mock examinations.
+            </p>
+            <div class="flex flex-wrap gap-3.5">
+              <button onclick="navigate('grammar')" class="px-6 py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm shadow-lg shadow-emerald-900/40 transition flex items-center gap-2">
+                <i class="fa-solid fa-book-open"></i> Start Grammar Notes
+              </button>
+              <button onclick="navigate('translation')" class="px-6 py-3.5 rounded-xl bg-white text-navy-900 hover:bg-slate-100 font-semibold text-sm shadow-lg transition flex items-center gap-2">
+                <i class="fa-solid fa-language text-emerald-600"></i> Oxford Translation
+              </button>
+              <button onclick="navigate('test')" class="px-6 py-3.5 rounded-xl bg-navy-700/80 hover:bg-navy-700 text-gold-400 border border-gold-400/30 font-semibold text-sm transition flex items-center gap-2">
+                <i class="fa-solid fa-stopwatch"></i> Take Full Mock Test
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Dynamic Stats Bar -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-8 relative z-20">
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="bg-white rounded-2xl p-5 shadow-md border border-slate-200/80 flex items-center gap-4">
+            <div class="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-xl shrink-0">
+              <i class="fa-solid fa-file-lines"></i>
+            </div>
+            <div>
+              <p id="stat-notes-count" class="text-2xl font-extrabold text-navy-900">0</p>
+              <p class="text-xs font-medium text-slate-500">Grammar Chapters</p>
+            </div>
+          </div>
+          <div class="bg-white rounded-2xl p-5 shadow-md border border-slate-200/80 flex items-center gap-4">
+            <div class="w-12 h-12 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center text-xl shrink-0">
+              <i class="fa-solid fa-arrow-right-arrow-left"></i>
+            </div>
+            <div>
+              <p id="stat-trans-count" class="text-2xl font-extrabold text-navy-900">0</p>
+              <p class="text-xs font-medium text-slate-500">Oxford Exercises</p>
+            </div>
+          </div>
+          <div class="bg-white rounded-2xl p-5 shadow-md border border-slate-200/80 flex items-center gap-4">
+            <div class="w-12 h-12 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center text-xl shrink-0">
+              <i class="fa-solid fa-list-check"></i>
+            </div>
+            <div>
+              <p id="stat-quiz-count" class="text-2xl font-extrabold text-navy-900">0</p>
+              <p class="text-xs font-medium text-slate-500">MCQ Practice Bank</p>
+            </div>
+          </div>
+          <div class="bg-white rounded-2xl p-5 shadow-md border border-slate-200/80 flex items-center gap-4">
+            <div class="w-12 h-12 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center text-xl shrink-0">
+              <i class="fa-solid fa-award"></i>
+            </div>
+            <div>
+              <p id="stat-completed-count" class="text-2xl font-extrabold text-navy-900">0%</p>
+              <p class="text-xs font-medium text-slate-500">Notes Completed</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick-Access Hub Cards -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+        <div class="text-center max-w-2xl mx-auto mb-10">
+          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-navy-900 mb-3">Explore Learning Modules</h2>
+          <p class="text-slate-600 text-sm sm:text-base">Choose a structured pathway below to build your command over rules, sentence construction, and exam speed.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <!-- Card 1 -->
+          <div onclick="navigate('grammar')" class="cursor-pointer group bg-white rounded-2xl p-6 shadow-sm hover:shadow-xl border border-slate-200 hover:border-emerald-500 transition flex flex-col justify-between">
+            <div>
+              <div class="w-12 h-12 rounded-xl bg-emerald-600 text-white flex items-center justify-center text-xl mb-5 group-hover:scale-110 transition">
+                <i class="fa-solid fa-spell-check"></i>
+              </div>
+              <h3 class="font-serif font-bold text-lg text-navy-900 mb-2">All Grammar Notes</h3>
+              <p class="text-sm text-slate-600 leading-relaxed mb-4">
+                Comprehensive formulas, rules, examples, and exam traps across Tenses, Voice, Narration, Articles, Modals &amp; more.
+              </p>
+            </div>
+            <span class="text-emerald-700 font-semibold text-sm inline-flex items-center gap-1.5 group-hover:translate-x-1 transition">
+              Read Study Notes <i class="fa-solid fa-arrow-right text-xs"></i>
+            </span>
+          </div>
+
+          <!-- Card 2 -->
+          <div onclick="navigate('translation')" class="cursor-pointer group bg-white rounded-2xl p-6 shadow-sm hover:shadow-xl border border-slate-200 hover:border-amber-500 transition flex flex-col justify-between">
+            <div>
+              <div class="w-12 h-12 rounded-xl bg-amber-500 text-white flex items-center justify-center text-xl mb-5 group-hover:scale-110 transition">
+                <i class="fa-solid fa-language"></i>
+              </div>
+              <h3 class="font-serif font-bold text-lg text-navy-900 mb-2">Oxford Translation</h3>
+              <p class="text-sm text-slate-600 leading-relaxed mb-4">
+                Inspired by Oxford Current English Translation. Practice Hindi/Urdu &amp; English sentences with instant answer reveals &amp; vocabulary hints.
+              </p>
+            </div>
+            <span class="text-amber-700 font-semibold text-sm inline-flex items-center gap-1.5 group-hover:translate-x-1 transition">
+              Practice Translation <i class="fa-solid fa-arrow-right text-xs"></i>
+            </span>
+          </div>
+
+          <!-- Card 3 -->
+          <div onclick="navigate('quiz')" class="cursor-pointer group bg-white rounded-2xl p-6 shadow-sm hover:shadow-xl border border-slate-200 hover:border-blue-500 transition flex flex-col justify-between">
+            <div>
+              <div class="w-12 h-12 rounded-xl bg-blue-600 text-white flex items-center justify-center text-xl mb-5 group-hover:scale-110 transition">
+                <i class="fa-solid fa-circle-question"></i>
+              </div>
+              <h3 class="font-serif font-bold text-lg text-navy-900 mb-2">Practice Quiz</h3>
+              <p class="text-sm text-slate-600 leading-relaxed mb-4">
+                Filter MCQs by grammar topic and receive immediate green/red visual feedback with clear grammatical explanations.
+              </p>
+            </div>
+            <span class="text-blue-700 font-semibold text-sm inline-flex items-center gap-1.5 group-hover:translate-x-1 transition">
+              Start Topic Quiz <i class="fa-solid fa-arrow-right text-xs"></i>
+            </span>
+          </div>
+
+          <!-- Card 4 -->
+          <div onclick="navigate('test')" class="cursor-pointer group bg-white rounded-2xl p-6 shadow-sm hover:shadow-xl border border-slate-200 hover:border-navy-700 transition flex flex-col justify-between">
+            <div>
+              <div class="w-12 h-12 rounded-xl bg-navy-900 text-gold-400 flex items-center justify-center text-xl mb-5 group-hover:scale-110 transition">
+                <i class="fa-solid fa-stopwatch"></i>
+              </div>
+              <h3 class="font-serif font-bold text-lg text-navy-900 mb-2">Full Mock Test</h3>
+              <p class="text-sm text-slate-600 leading-relaxed mb-4">
+                Real exam simulation with a countdown timer, question status palette, accuracy analytics, and complete answer key review.
+              </p>
+            </div>
+            <span class="text-navy-900 font-semibold text-sm inline-flex items-center gap-1.5 group-hover:translate-x-1 transition">
+              Enter Exam Hall <i class="fa-solid fa-arrow-right text-xs"></i>
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. ALL IMPORTANT ENGLISH GRAMMAR NOTES ==================== -->
+    <section id="view-grammar" class="view-section hidden fade-in max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-emerald-600">Comprehensive Study Material</span>
+          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-navy-900 mt-1">All Important English Grammar Notes</h2>
+          <p class="text-slate-600 text-sm mt-1">Structured rules, sentence formulas, examples, and exam tips curated by Aidil.</p>
+        </div>
+        <!-- Progress Pill -->
+        <div class="bg-white border border-slate-200 rounded-2xl px-4 py-3 shadow-sm flex items-center gap-3 self-start md:self-auto">
+          <div class="text-right">
+            <p class="text-xs text-slate-500 font-medium">Study Progress</p>
+            <p id="grammar-progress-text" class="text-sm font-bold text-navy-900">0 / 0 Completed</p>
+          </div>
+          <div class="w-10 h-10 rounded-full bg-emerald-50 border border-emerald-200 flex items-center justify-center text-emerald-600 font-bold text-xs" id="grammar-progress-pct">
+            0%
+          </div>
+        </div>
+      </div>
+
+      <!-- Search & Filter Controls -->
+      <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 mb-6 space-y-4">
+        <div class="flex flex-col sm:flex-row gap-3">
+          <div class="relative flex-grow">
+            <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"></i>
+            <input type="text" id="grammar-search" oninput="renderGrammarNotes()" placeholder="Search grammar rules, formulas, or examples (e.g., Present Perfect, Passive, Conditional)..."
+              class="w-full pl-11 pr-4 py-2.5 rounded-xl border border-slate-300 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20 outline-none text-sm" />
+          </div>
+          <label class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm font-medium text-slate-700 cursor-pointer select-none">
+            <input type="checkbox" id="grammar-only-bookmarked" onchange="renderGrammarNotes()" class="rounded text-emerald-600 focus:ring-emerald-500" />
+            <i class="fa-solid fa-bookmark text-gold-500"></i> Bookmarked Only
+          </label>
+        </div>
+
+        <!-- Category Filter Chips -->
+        <div id="grammar-category-pills" class="flex flex-wrap gap-2"></div>
+      </div>
+
+      <!-- Notes Grid -->
+      <div id="grammar-notes-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-6"></div>
+    </section>
+
+    <!-- ==================== 3. OXFORD ENGLISH TRANSLATION SECTION ==================== -->
+    <section id="view-translation" class="view-section hidden fade-in max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-amber-600">Oxford Current English Translation Style</span>
+          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-navy-900 mt-1">Oxford English Translation Studio</h2>
+          <p class="text-slate-600 text-sm mt-1">Translate Hindi/Urdu &amp; English sentences step-by-step, check your accuracy, and study vocabulary hints.</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button onclick="revealAllTranslations(true)" class="px-3.5 py-2 rounded-xl bg-white border border-slate-300 hover:bg-slate-50 text-slate-700 text-xs font-semibold transition">
+            <i class="fa-solid fa-eye mr-1"></i> Reveal All Answers
+          </button>
+          <button onclick="revealAllTranslations(false)" class="px-3.5 py-2 rounded-xl bg-white border border-slate-300 hover:bg-slate-50 text-slate-700 text-xs font-semibold transition">
+            <i class="fa-solid fa-eye-slash mr-1"></i> Hide All
+          </button>
+        </div>
+      </div>
+
+      <!-- Translation Category Tabs -->
+      <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 mb-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-3">
+          <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Select Exercise Chapter / Difficulty:</span>
+          <input type="text" id="trans-search" oninput="renderTranslations()" placeholder="Filter sentences..."
+            class="px-3.5 py-1.5 rounded-xl border border-slate-300 text-sm focus:border-amber-500 outline-none sm:w-64" />
+        </div>
+        <div id="translation-category-pills" class="flex flex-wrap gap-2"></div>
+      </div>
+
+      <!-- Translation Cards List -->
+      <div id="translation-list" class="space-y-5"></div>
+    </section>
+
+    <!-- ==================== 4. INTERACTIVE PRACTICE QUIZ SECTION ==================== -->
+    <section id="view-quiz" class="view-section hidden fade-in max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+      <div class="mb-8 text-center">
+        <span class="text-xs font-bold uppercase tracking-wider text-blue-600">Instant Feedback Learning</span>
+        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-navy-900 mt-1">Topic-Wise Practice Quiz</h2>
+        <p class="text-slate-600 text-sm mt-1">Select a topic below, attempt MCQs at your own pace, and learn from immediate explanations.</p>
+      </div>
+
+      <!-- Topic Selector & Live Scoreboard -->
+      <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 mb-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div class="w-full sm:w-auto flex-grow">
+          <label for="quiz-topic-select" class="block text-xs font-bold uppercase text-slate-500 mb-1.5">Choose Grammar Topic</label>
+          <select id="quiz-topic-select" onchange="initPracticeQuiz()" class="w-full sm:w-72 px-4 py-2.5 rounded-xl border border-slate-300 bg-slate-50 font-medium text-sm text-navy-900 focus:border-blue-600 outline-none">
+          </select>
+        </div>
+        <div class="flex items-center gap-4 w-full sm:w-auto justify-between sm:justify-end border-t sm:border-t-0 pt-3 sm:pt-0 border-slate-100">
+          <div class="text-center px-3 py-1.5 rounded-xl bg-emerald-50 border border-emerald-200">
+            <span class="block text-[10px] font-bold uppercase text-emerald-700">Score</span>
+            <span id="quiz-live-score" class="text-lg font-extrabold text-emerald-700">0 / 0</span>
+          </div>
+          <button onclick="initPracticeQuiz()" class="px-4 py-2.5 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-xs font-semibold transition flex items-center gap-2">
+            <i class="fa-solid fa-rotate-right"></i> Restart Quiz
+          </button>
+        </div>
+      </div>
+
+      <!-- Quiz Questions Container -->
+      <div id="practice-quiz-container" class="space-y-5"></div>
+    </section>
+
+    <!-- ==================== 5. TIMED FULL MOCK TEST SECTION ==================== -->
+    <section id="view-test" class="view-section hidden fade-in max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+      <!-- State A: Test Instructions Screen -->
+      <div id="test-intro-screen" class="max-w-2xl mx-auto bg-white rounded-3xl shadow-md border border-slate-200 overflow-hidden">
+        <div class="bg-navy-900 text-white p-8 text-center">
+          <div class="w-16 h-16 rounded-2xl bg-gold-500/20 border border-gold-400/40 text-gold-400 flex items-center justify-center text-3xl mx-auto mb-4">
+            <i class="fa-solid fa-file-signature"></i>
+          </div>
+          <h2 class="font-serif text-2xl sm:text-3xl font-bold">Full English Proficiency Mock Test</h2>
+          <p class="text-slate-300 text-sm mt-2">Curated by The Guide English by Aidil</p>
+        </div>
+        <div class="p-6 sm:p-8 space-y-6">
+          <div class="grid grid-cols-3 gap-3 text-center">
+            <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200">
+              <p id="test-intro-qcount" class="text-xl font-extrabold text-navy-900">10</p>
+              <p class="text-xs text-slate-500 font-medium">Questions</p>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200">
+              <p class="text-xl font-extrabold text-emerald-600">10:00</p>
+              <p class="text-xs text-slate-500 font-medium">Minutes</p>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200">
+              <p class="text-xl font-extrabold text-amber-600">+1 / 0</p>
+              <p class="text-xs text-slate-500 font-medium">Marking</p>
+            </div>
+          </div>
+
+          <div class="space-y-2.5 text-sm text-slate-600 bg-blue-50/60 p-4 rounded-2xl border border-blue-100">
+            <h4 class="font-bold text-navy-900 flex items-center gap-2"><i class="fa-solid fa-circle-info text-blue-600"></i> Examination Rules:</h4>
+            <ul class="list-disc pl-5 space-y-1.5">
+              <li>All questions are Multiple Choice Questions (MCQs) covering Grammar, Vocabulary &amp; Translation usage.</li>
+              <li>Use the <strong>Question Palette</strong> to jump between questions or mark tough ones for review.</li>
+              <li>The test will automatically submit when the 10-minute countdown timer reaches zero.</li>
+              <li>Upon submission, you will receive an instant Scorecard and detailed Answer Key review.</li>
+            </ul>
+          </div>
+
+          <div class="flex flex-col sm:flex-row gap-3 items-center justify-between pt-2">
+            <div class="w-full sm:w-auto">
+              <label class="text-xs font-semibold text-slate-500 block mb-1">Select Duration:</label>
+              <select id="test-duration-select" class="w-full sm:w-44 px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-medium">
+                <option value="600">10 Minutes (Standard)</option>
+                <option value="900">15 Minutes (Extended)</option>
+                <option value="300">5 Minutes (Speed Drill)</option>
+              </select>
+            </div>
+            <button onclick="startMockTest()" class="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-lg shadow-emerald-600/20 transition flex items-center justify-center gap-2">
+              <i class="fa-solid fa-play"></i> Start Mock Exam Now
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- State B: Active Exam Interface -->
+      <div id="test-active-screen" class="hidden">
+        <!-- Sticky Exam Header -->
+        <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 mb-6 flex flex-wrap items-center justify-between gap-4">
+          <div class="flex items-center gap-3">
+            <span class="px-3 py-1 rounded-lg bg-navy-900 text-white text-xs font-bold">LIVE EXAM</span>
+            <h3 class="font-serif font-bold text-navy-900 text-base sm:text-lg">The Guide English Mock Test</h3>
+          </div>
+          <div class="flex items-center gap-4">
+            <div id="test-timer-box" class="px-4 py-2 rounded-xl bg-amber-50 border border-amber-300 text-amber-800 font-mono font-bold text-base flex items-center gap-2">
+              <i class="fa-regular fa-clock"></i>
+              <span id="test-timer-display">10:00</span>
+            </div>
+            <button onclick="confirmSubmitTest()" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm shadow-sm transition">
+              Submit Test
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <!-- Left: Question Card -->
+          <div class="lg:col-span-2 bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200 flex flex-col justify-between min-h-[380px]">
+            <div>
+              <div class="flex items-center justify-between pb-4 mb-5 border-b border-slate-100">
+                <span id="test-q-number" class="text-sm font-bold text-navy-900">Question 1 of 10</span>
+                <span id="test-q-topic" class="text-xs font-semibold px-3 py-1 rounded-full bg-slate-100 text-slate-600">Topic</span>
+              </div>
+              <p id="test-q-text" class="text-base sm:text-lg font-semibold text-slate-900 leading-relaxed mb-6"></p>
+              <div id="test-options-list" class="space-y-3"></div>
+            </div>
+
+            <!-- Navigation Footer -->
+            <div class="flex flex-wrap items-center justify-between gap-3 pt-6 mt-8 border-t border-slate-100">
+              <div class="flex gap-2">
+                <button onclick="toggleMarkReview()" id="test-mark-btn" class="px-4 py-2.5 rounded-xl border border-amber-300 bg-amber-50 text-amber-800 hover:bg-amber-100 text-xs font-semibold transition flex items-center gap-1.5">
+                  <i class="fa-solid fa-flag"></i> Mark for Review
+                </button>
+                <button onclick="clearTestResponse()" class="px-4 py-2.5 rounded-xl border border-slate-200 text-slate-600 hover:bg-slate-50 text-xs font-semibold transition">
+                  Clear
+                </button>
+              </div>
+              <div class="flex gap-2">
+                <button onclick="prevTestQuestion()" id="test-prev-btn" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition">
+                  <i class="fa-solid fa-chevron-left mr-1"></i> Previous
+                </button>
+                <button onclick="nextTestQuestion()" id="test-next-btn" class="px-5 py-2.5 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-xs font-semibold transition">
+                  Save &amp; Next <i class="fa-solid fa-chevron-right ml-1"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Question Navigation Palette -->
+          <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 self-start">
+            <h4 class="font-bold text-navy-900 text-sm mb-4">Question Navigation Palette</h4>
+            <div id="test-palette-grid" class="grid grid-cols-5 gap-2.5 mb-6"></div>
+
+            <div class="space-y-2 text-xs text-slate-600 pt-4 border-t border-slate-100">
+              <div class="flex items-center gap-2"><span class="w-4 h-4 rounded bg-emerald-600 inline-block"></span> Answered</div>
+              <div class="flex items-center gap-2"><span class="w-4 h-4 rounded bg-amber-400 inline-block"></span> Marked for Review</div>
+              <div class="flex items-center gap-2"><span class="w-4 h-4 rounded bg-slate-100 border border-slate-300 inline-block"></span> Unanswered</div>
+              <div class="flex items-center gap-2"><span class="w-4 h-4 rounded ring-2 ring-navy-900 bg-white inline-block"></span> Current Question</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- State C: Detailed Scorecard & Answer Key Review -->
+      <div id="test-result-screen" class="hidden space-y-8">
+        <div class="bg-white rounded-3xl shadow-md border border-slate-200 overflow-hidden">
+          <div class="bg-gradient-to-r from-navy-900 to-navy-800 text-white p-8 text-center">
+            <div id="result-badge-icon" class="w-16 h-16 rounded-full bg-gold-400 text-navy-900 flex items-center justify-center text-3xl mx-auto mb-3 shadow-lg">
+              <i class="fa-solid fa-trophy"></i>
+            </div>
+            <span id="result-performance-badge" class="inline-block px-3.5 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-xs font-bold uppercase tracking-wider mb-2">
+              Outstanding Performance
+            </span>
+            <h2 class="font-serif text-2xl sm:text-3xl font-bold">Mock Test Scorecard</h2>
+          </div>
+
+          <div class="p-6 sm:p-8">
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-6">
+              <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-center">
+                <p class="text-xs font-bold uppercase text-emerald-700">Total Score</p>
+                <p id="res-score" class="text-2xl sm:text-3xl font-extrabold text-emerald-800 mt-1">0 / 10</p>
+              </div>
+              <div class="p-4 rounded-2xl bg-blue-50 border border-blue-200 text-center">
+                <p class="text-xs font-bold uppercase text-blue-700">Accuracy</p>
+                <p id="res-accuracy" class="text-2xl sm:text-3xl font-extrabold text-blue-800 mt-1">0%</p>
+              </div>
+              <div class="p-4 rounded-2xl bg-amber-50 border border-amber-200 text-center">
+                <p class="text-xs font-bold uppercase text-amber-700">Time Taken</p>
+                <p id="res-time" class="text-2xl sm:text-3xl font-extrabold text-amber-800 mt-1">00:00</p>
+              </div>
+              <div class="p-4 rounded-2xl bg-slate-100 border border-slate-200 text-center">
+                <p class="text-xs font-bold uppercase text-slate-600">Attempted</p>
+                <p id="res-attempted" class="text-2xl sm:text-3xl font-extrabold text-navy-900 mt-1">0 / 10</p>
+              </div>
+            </div>
+
+            <div class="flex justify-center gap-3">
+              <button onclick="resetTestToIntro()" class="px-6 py-3 rounded-xl bg-navy-900 hover:bg-navy-800 text-white font-semibold text-sm transition flex items-center gap-2">
+                <i class="fa-solid fa-rotate-right"></i> Retake Mock Test
+              </button>
+              <button onclick="navigate('grammar')" class="px-6 py-3 rounded-xl border border-slate-300 hover:bg-slate-50 text-slate-700 font-semibold text-sm transition">
+                Review Grammar Notes
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Detailed Answer Key Review -->
+        <div>
+          <h3 class="font-serif text-xl font-bold text-navy-900 mb-4">Detailed Answer Key &amp; Explanations</h3>
+          <div id="test-review-list" class="space-y-4"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 6. ADMIN PANEL SECTION ==================== -->
+    <section id="view-admin" class="view-section hidden fade-in max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+      <!-- Admin Login Card -->
+      <div id="admin-login-box" class="max-w-md mx-auto bg-white rounded-3xl shadow-lg border border-slate-200 overflow-hidden my-6">
+        <div class="bg-navy-900 text-white p-7 text-center">
+          <div class="w-14 h-14 rounded-2xl bg-gold-500/20 border border-gold-400/40 text-gold-400 flex items-center justify-center text-2xl mx-auto mb-3">
+            <i class="fa-solid fa-shield-halved"></i>
+          </div>
+          <h2 class="font-serif text-2xl font-bold">Educator Admin Portal</h2>
+          <p class="text-slate-300 text-xs mt-1">The Guide English by Aidil — Content Management</p>
+        </div>
+        <form onsubmit="handleAdminLogin(event)" class="p-7 space-y-4">
+          <!-- Demo Credentials Helper Banner -->
+          <div class="p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900 flex items-center justify-between gap-2">
+            <div>
+              <p class="font-bold">Demo Credentials:</p>
+              <p>User: <code class="font-mono bg-white px-1.5 py-0.5 rounded border">admin</code> • Pass: <code class="font-mono bg-white px-1.5 py-0.5 rounded border">aidil123</code></p>
+            </div>
+            <button type="button" onclick="autoFillAdmin()" class="px-3 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-700 text-white font-semibold shrink-0 transition">
+              Auto-Fill
+            </button>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Username</label>
+            <input type="text" id="admin-username" required placeholder="Enter admin username"
+              class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-navy-900 outline-none text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Password</label>
+            <input type="password" id="admin-password" required placeholder="Enter password"
+              class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-navy-900 outline-none text-sm" />
+          </div>
+          <p id="admin-login-error" class="text-xs text-rose-600 font-semibold hidden">Invalid username or password. Try admin / aidil123.</p>
+          <button type="submit" class="w-full py-3 rounded-xl bg-navy-900 hover:bg-navy-800 text-white font-bold text-sm shadow-md transition">
+            Unlock Admin Dashboard
+          </button>
+        </form>
+      </div>
+
+      <!-- Authenticated Admin Dashboard -->
+      <div id="admin-dashboard" class="hidden space-y-8">
+        <!-- Top Bar -->
+        <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
+              <span class="text-xs font-bold uppercase tracking-wider text-emerald-700">Authenticated as Aidil (Admin)</span>
+            </div>
+            <h2 class="font-serif text-2xl font-bold text-navy-900 mt-1">Content Management Dashboard</h2>
+          </div>
+          <div class="flex flex-wrap gap-2.5">
+            <button onclick="confirmResetDefaults()" class="px-4 py-2.5 rounded-xl border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-semibold transition flex items-center gap-1.5">
+              <i class="fa-solid fa-rotate-left"></i> Reset to Default Content
+            </button>
+            <button onclick="handleAdminLogout()" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs font-semibold transition flex items-center gap-1.5">
+              <i class="fa-solid fa-right-from-bracket"></i> Lock / Logout
+            </button>
+          </div>
+        </div>
+
+        <!-- Overview Counters -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm flex items-center justify-between">
+            <div>
+              <p class="text-xs font-bold uppercase text-slate-500">Total Grammar Notes</p>
+              <p id="admin-count-notes" class="text-3xl font-extrabold text-navy-900 mt-1">0</p>
+            </div>
+            <div class="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-xl">
+              <i class="fa-solid fa-book"></i>
+            </div>
+          </div>
+          <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm flex items-center justify-between">
+            <div>
+              <p class="text-xs font-bold uppercase text-slate-500">Oxford Translations</p>
+              <p id="admin-count-trans" class="text-3xl font-extrabold text-navy-900 mt-1">0</p>
+            </div>
+            <div class="w-12 h-12 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center text-xl">
+              <i class="fa-solid fa-language"></i>
+            </div>
+          </div>
+          <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm flex items-center justify-between">
+            <div>
+              <p class="text-xs font-bold uppercase text-slate-500">Quiz &amp; Test MCQs</p>
+              <p id="admin-count-mcqs" class="text-3xl font-extrabold text-navy-900 mt-1">0</p>
+            </div>
+            <div class="w-12 h-12 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center text-xl">
+              <i class="fa-solid fa-circle-question"></i>
+            </div>
+          </div>
+        </div>
+
+        <!-- Admin Tabs for Adding & Managing Content -->
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+          <div class="flex border-b border-slate-200 bg-slate-50 overflow-x-auto">
+            <button onclick="switchAdminTab('notes')" id="admin-tab-notes" class="admin-tab-btn px-6 py-4 text-sm font-bold border-b-2 border-emerald-600 text-emerald-700 bg-white whitespace-nowrap">
+              <i class="fa-solid fa-spell-check mr-1.5"></i> Grammar Notes Manager
+            </button>
+            <button onclick="switchAdminTab('trans')" id="admin-tab-trans" class="admin-tab-btn px-6 py-4 text-sm font-semibold border-b-2 border-transparent text-slate-600 hover:text-navy-900 whitespace-nowrap">
+              <i class="fa-solid fa-language mr-1.5"></i> Oxford Translation Manager
+            </button>
+            <button onclick="switchAdminTab('mcqs')" id="admin-tab-mcqs" class="admin-tab-btn px-6 py-4 text-sm font-semibold border-b-2 border-transparent text-slate-600 hover:text-navy-900 whitespace-nowrap">
+              <i class="fa-solid fa-list-check mr-1.5"></i> Quiz &amp; Mock Test MCQs
+            </button>
+          </div>
+
+          <!-- TAB 1: GRAMMAR NOTES MANAGER -->
+          <div id="admin-panel-notes" class="p-6 grid grid-cols-1 lg:grid-cols-12 gap-8">
+            <form onsubmit="adminAddGrammarNote(event)" class="lg:col-span-5 space-y-4 bg-slate-50 p-5 rounded-2xl border border-slate-200 self-start">
+              <h3 class="font-serif font-bold text-lg text-navy-900">Add New Grammar Note</h3>
+              <div>
+                <label class="block text-xs font-bold text-slate-600 mb-1">Topic Title *</label>
+                <input type="text" id="new-note-title" required placeholder="e.g., Future Perfect Continuous Tense"
+                  class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm bg-white" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-600 mb-1">Category *</label>
+                <select id="new-note-category" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm bg-white">
+                  <option value="Parts of Speech">Parts of Speech</option>
+                  <option value="Tenses">Tenses</option>
+                  <option value="Active & Passive Voice">Active &amp; Passive Voice</option>
+                  <option value="Direct & Indirect Narration">Direct &amp; Indirect Narration</option>
+                  <option value="Articles & Prepositions">Articles &amp; Prepositions</option>
+                  <option value="Modals">Modals</option>
+                  <option value="Conditionals">Conditionals</option>
+                  <option value="Subject-Verb Agreement">Subject-Verb Agreement</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-600 mb-1">Structure / Formula *</label>
+                <input type="text" id="new-note-formula" required placeholder="e.g., Sub + will have been + V4 + since/for"
+                  class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm font-mono bg-white" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-600 mb-1">Detailed Rule &amp; Explanation *</label>
+                <textarea id="new-note-explanation" rows="3" required placeholder="Explain when and how this rule is applied..."
+                  class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm bg-white"></textarea>
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-600 mb-1">Examples (one per line) *</label>
+                <textarea id="new-note-examples" rows="3" required placeholder="She will have been studying for three hours.&#10;They will have been living here since 2020."
+                  class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm bg-white"></textarea>
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-600 mb-1">Exam Tip / Common Mistake</label>
+                <input type="text" id="new-note-tip" placeholder="e.g., Never use 'since' with a period of time."
+                  class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm bg-white" />
+              </div>
+              <button type="submit" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm transition">
+                <i class="fa-solid fa-plus mr-1"></i> Publish Grammar Note
+              </button>
+            </form>
+
+            <div class="lg:col-span-7">
+              <h3 class="font-serif font-bold text-lg text-navy-900 mb-3">Published Grammar Notes</h3>
+              <div id="admin-list-notes" class="space-y-3 max-h-[620px] overflow-y-auto pr-1"></div>
+            </div>
+          </div>
+
+          <!-- TAB 2: OXFORD TRANSLATION MANAGER -->
+          <div id="admin-panel-trans" class="hidden p-6 grid grid-cols-1 lg:grid-cols-12 gap-8">
+            <form onsubmit="adminAddTranslation(event)" class="lg:col-span-5 space-y-4 bg-slate-50 p-5 rounded-2xl border border-slate-200 self-start">
+              <h3 class="font-serif font-bold text-lg text-navy-900">Add Oxford Translation Exercise</h3>
+              <div>
+                <label class="block text-xs font-bold text-slate-600 mb-1">Chapter / Level *</label>
+                <select id="new-trans-category" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm bg-white">
+                  <option value="Use of Is/Am/Are">Use of Is / Am / Are</option>
+                  <option value="Was/Were & Have/Has/Had">Was/Were &amp; Have/Has/Had</option>
+                  <option value="Tenses Translation">Tenses Translation</option>
+                  <option value="Imperative Sentences">Imperative Sentences</option>
+                  <option value="Idiomatic & Advanced">Idiomatic &amp; Advanced Sentences</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-600 mb-1">Source Sentence (Hindi / Urdu / Prompt) *</label>
+                <input type="text" id="new-trans-source" required placeholder="e.g., ईमानदारी सबसे अच्छी नीति है। (Imandari sabse acchi niti hai.)"
+                  class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm bg-white" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-600 mb-1">Standard Oxford English Translation *</label>
+                <input type="text" id="new-trans-english" required placeholder="e.g., Honesty is the best policy."
+                  class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm bg-white" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-600 mb-1">Vocabulary Hints *</label>
+                <input type="text" id="new-trans-vocab" required placeholder="e.g., Honesty = ईमानदारी, Policy = नीति"
+                  class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm bg-white" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-600 mb-1">Grammatical Note</label>
+                <input type="text" id="new-trans-note" placeholder="e.g., Abstract nouns take no article before them."
+                  class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm bg-white" />
+              </div>
+              <button type="submit" class="w-full py-3 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold text-sm transition">
+                <i class="fa-solid fa-plus mr-1"></i> Add Translation Exercise
+              </button>
+            </form>
+
+            <div class="lg:col-span-7">
+              <h3 class="font-serif font-bold text-lg text-navy-900 mb-3">Existing Translation Exercises</h3>
+              <div id="admin-list-trans" class="space-y-3 max-h-[620px] overflow-y-auto pr-1"></div>
+            </div>
+          </div>
+
+          <!-- TAB 3: QUIZ & TEST MCQs MANAGER -->
+          <div id="admin-panel-mcqs" class="hidden p-6 grid grid-cols-1 lg:grid-cols-12 gap-8">
+            <form onsubmit="adminAddMCQ(event)" class="lg:col-span-5 space-y-4 bg-slate-50 p-5 rounded-2xl border border-slate-200 self-start">
+              <h3 class="font-serif font-bold text-lg text-navy-900">Add Quiz / Mock Test Question</h3>
+              <div>
+                <label class="block text-xs font-bold text-slate-600 mb-1">Topic *</label>
+                <select id="new-mcq-topic" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm bg-white">
+                  <option value="Tenses">Tenses</option>
+                  <option value="Prepositions">Prepositions</option>
+                  <option value="Active & Passive Voice">Active &amp; Passive Voice</option>
+                  <option value="Narration">Narration</option>
+                  <option value="Articles & Modals">Articles &amp; Modals</option>
+                  <option value="Subject-Verb Agreement">Subject-Verb Agreement</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-600 mb-1">Question Text *</label>
+                <textarea id="new-mcq-question" rows="2" required placeholder="e.g., Neither of the two boys _____ present yesterday."
+                  class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm bg-white"></textarea>
+              </div>
+              <div class="grid grid-cols-2 gap-2.5">
+                <div>
+                  <label class="block text-[11px] font-bold text-slate-600 mb-1">Option A *</label>
+                  <input type="text" id="new-mcq-opt0" required placeholder="were" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white" />
+                </div>
+                <div>
+                  <label class="block text-[11px] font-bold text-slate-600 mb-1">Option B *</label>
+                  <input type="text" id="new-mcq-opt1" required placeholder="was" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white" />
+                </div>
+                <div>
+                  <label class="block text-[11px] font-bold text-slate-600 mb-1">Option C *</label>
+                  <input type="text" id="new-mcq-opt2" required placeholder="are" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white" />
+                </div>
+                <div>
+                  <label class="block text-[11px] font-bold text-slate-600 mb-1">Option D *</label>
+                  <input type="text" id="new-mcq-opt3" required placeholder="have been" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white" />
+                </div>
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-600 mb-1">Correct Option *</label>
+                <select id="new-mcq-correct" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm bg-white">
+                  <option value="0">Option A</option>
+                  <option value="1">Option B</option>
+                  <option value="2">Option C</option>
+                  <option value="3">Option D</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-600 mb-1">Explanation *</label>
+                <textarea id="new-mcq-explanation" rows="2" required placeholder="Explain why this option is grammatically right..."
+                  class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm bg-white"></textarea>
+              </div>
+              <button type="submit" class="w-full py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm transition">
+                <i class="fa-solid fa-plus mr-1"></i> Save Question to Bank
+              </button>
+            </form>
+
+            <div class="lg:col-span-7">
+              <h3 class="font-serif font-bold text-lg text-navy-900 mb-3">Question Bank (Used in Quizzes &amp; Mock Test)</h3>
+              <div id="admin-list-mcqs" class="space-y-3 max-h-[620px] overflow-y-auto pr-1"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-navy-900 text-slate-300 border-t border-navy-700 mt-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-xl bg-emerald-600 text-white flex items-center justify-center">
+            <i class="fa-solid fa-book-open-reader"></i>
+          </div>
+          <div>
+            <p class="font-serif font-bold text-white">The Guide English by Aidil</p>
+            <p class="text-xs text-slate-400">Empowering students with clarity in English Grammar &amp; Oxford Translation.</p>
+          </div>
+        </div>
+        <div class="flex flex-wrap justify-center gap-5 text-xs font-medium">
+          <button onclick="navigate('home')" class="hover:text-gold-400 transition">Home</button>
+          <button onclick="navigate('grammar')" class="hover:text-gold-400 transition">Grammar Notes</button>
+          <button onclick="navigate('translation')" class="hover:text-gold-400 transition">Oxford Translation</button>
+          <button onclick="navigate('quiz')" class="hover:text-gold-400 transition">Practice Quiz</button>
+          <button onclick="navigate('test')" class="hover:text-gold-400 transition">Mock Test</button>
+          <button onclick="navigate('admin')" class="text-gold-400 hover:underline transition">Admin Panel</button>
+        </div>
+      </div>
+      <div class="border-t border-navy-800 mt-6 pt-6 text-center text-xs text-slate-400">
+        &copy; 2026 The Guide English by Aidil. All academic notes, translation exercises, and assessments are stored locally for seamless offline-ready study.
+      </div>
+    </div>
+  </footer>
+
+  <!-- JAVASCRIPT APPLICATION LOGIC -->
+  <script>
+    /* ==========================================================================
+       1. INITIAL SEED DATA (Comprehensive Academic Content)
+       ========================================================================== */
+    const DEFAULT_GRAMMAR_NOTES = [
+      {
+        id: 'gn-1',
+        title: 'Parts of Speech — Complete Foundation',
+        category: 'Parts of Speech',
+        formula: 'Noun • Pronoun • Verb • Adjective • Adverb • Preposition • Conjunction • Interjection',
+        explanation: 'Every word in an English sentence performs one of eight grammatical roles. Identifying a word’s function in context—rather than by sight alone—is the key to solving error-spotting questions.',
+        examples: [
+          'Fast (Adjective): He is a fast runner.',
+          'Fast (Adverb): He runs very fast.',
+          'Fast (Verb): Muslims fast during Ramadan.',
+          'Fast (Noun): She broke her fast at sunset.'
+        ],
+        tip: 'Notice how the single word "fast" acts as 4 different Parts of Speech depending on sentence structure!'
+      },
+      {
+        id: 'gn-2',
+        title: 'Present Perfect vs. Simple Past Tense',
+        category: 'Tenses',
+        formula: 'Present Perfect: Sub + has/have + V3  |  Simple Past: Sub + V2',
+        explanation: 'Use Present Perfect for actions completed in the past that still hold relevance or have no specific past time marker. Whenever a definite past time (yesterday, in 2020, two days ago) is mentioned, always use Simple Past.',
+        examples: [
+          'Correct: I have completed my Oxford translation exercises.',
+          'Incorrect: I have seen him yesterday.',
+          'Correct: I saw him yesterday.'
+        ],
+        tip: 'Never combine "has/have + V3" with past time adverbs like yesterday, ago, or last night.'
+      },
+      {
+        id: 'gn-3',
+        title: 'Present Perfect Continuous (Since vs. For)',
+        category: 'Tenses',
+        formula: 'Sub + has/have + been + V1-ing + Object + since/for + Time',
+        explanation: 'Expresses an action that started in the past and is still continuing in the present. Use "Since" for a point of time (morning, Monday, 2019) and "For" for a duration/period of time (two hours, five days).',
+        examples: [
+          'Aidil has been teaching English grammar since 2018.',
+          'The students have been practicing translation for two hours.'
+        ],
+        tip: 'Stative verbs (know, love, own, believe) are not used in continuous forms; use Present Perfect instead (e.g., "I have known him for years").'
+      },
+      {
+        id: 'gn-4',
+        title: 'Active & Passive Voice — Core Transformation',
+        category: 'Active & Passive Voice',
+        formula: 'Object (as Subject) + Helping Verb + V3 (Past Participle) + by + Subject (as Object)',
+        explanation: 'In Active Voice, the subject performs the action. In Passive Voice, the receiver of the action becomes the focus. Only transitive verbs (verbs with an object) can be changed into Passive Voice.',
+        examples: [
+          'Active: Aidil writes clear grammar notes.',
+          'Passive: Clear grammar notes are written by Aidil.',
+          'Imperative Active: Open the door. → Passive: Let the door be opened.'
+        ],
+        tip: 'The main verb in Passive Voice is ALWAYS in the 3rd form (Past Participle / V3), regardless of the tense.'
+      },
+      {
+        id: 'gn-5',
+        title: 'Direct & Indirect Narration (Reported Speech)',
+        category: 'Direct & Indirect Narration',
+        formula: 'Reporting Verb (Past) + that/if/wh-word + Subject + Backshifted Verb',
+        explanation: 'When the reporting verb is in the past tense (said, told), the tense inside the inverted commas shifts one step back into the past, except for universal truths and habitual facts.',
+        examples: [
+          'Direct: He said, "I am learning English." → Indirect: He said that he was learning English.',
+          'Direct: The teacher said, "The sun rises in the east." → Indirect: The teacher said that the sun rises in the east.'
+        ],
+        tip: 'In interrogative sentences, change "said to" into "asked" and convert the question into assertive order (Subject before Verb).'
+      },
+      {
+        id: 'gn-6',
+        title: 'Definite & Indefinite Articles (A, An, The)',
+        category: 'Articles & Prepositions',
+        formula: 'A + Consonant Sound | An + Vowel Sound (a, e, i, o, u sound) | The + Specific/Unique Noun',
+        explanation: 'The choice between "A" and "An" depends on the initial pronunciation sound, not the first letter. "The" is used before unique objects, superlatives, rivers, mountain ranges, and previously mentioned nouns.',
+        examples: [
+          'He is an honest man. (Silent "h", starts with vowel sound /ɒ/)',
+          'She studies at a university. (Starts with consonant sound /juː/)',
+          'The Ganga is a sacred river.'
+        ],
+        tip: 'Do not use "The" before proper nouns, languages, or abstract nouns used in a general sense (e.g., "Honesty is the best policy").'
+      },
+      {
+        id: 'gn-7',
+        title: 'Modal Auxiliaries (Can, Could, Should, Must, May)',
+        category: 'Modals',
+        formula: 'Subject + Modal Verb + V1 (Base Form of Verb)',
+        explanation: 'Modal verbs express ability, permission, obligation, probability, or advice. They never change form with singular/plural subjects (no -s/-es) and are always followed by the bare infinitive (V1).',
+        examples: [
+          'You must obey traffic rules. (Strong obligation)',
+          'May I come in, Sir? (Formal permission)',
+          'We ought to respect our elders. (Moral duty)'
+        ],
+        tip: 'Never put "to" after modals except with "ought to" and "used to".'
+      },
+      {
+        id: 'gn-8',
+        title: 'Conditional Sentences (Zero, First, Second & Third)',
+        category: 'Conditionals',
+        formula: 'Type 1: If + Present Simple, will + V1 | Type 2: If + Past Simple, would + V1 | Type 3: If + had + V3, would have + V3',
+        explanation: 'Conditionals describe a condition and its result. Type 2 expresses hypothetical/unreal present situations (using "were" for all subjects), while Type 3 expresses unfulfilled past regrets.',
+        examples: [
+          'Type 1: If you work hard, you will succeed.',
+          'Type 2: If I were a bird, I would fly to you.',
+          'Type 3: If he had studied, he would have passed the exam.'
+        ],
+        tip: 'Never use "will" or "would" inside the "If-clause" itself.'
+      },
+      {
+        id: 'gn-9',
+        title: 'Subject-Verb Agreement (Syntax Rules)',
+        category: 'Subject-Verb Agreement',
+        formula: 'Singular Subject + Singular Verb  |  Plural Subject + Plural Verb',
+        explanation: 'The verb must agree in number and person with its true subject. Words like Each, Every, Either, Neither, Everyone, and Nobody always take a singular verb.',
+        examples: [
+          'Neither of the candidates was selected.',
+          'Bread and butter is my favorite breakfast. (Single idea)',
+          'The teacher, along with his students, is attending the seminar.'
+        ],
+        tip: 'With "Either...or" and "Neither...nor", the verb agrees with the subject nearest to it.'
+      }
+    ];
+
+    const DEFAULT_TRANSLATIONS = [
+      {
+        id: 'tr-1',
+        category: 'Use of Is/Am/Are',
+        source: 'मैं एक विद्यार्थी हूँ और मेरा भाई एक अभियंता (इंजीनियर) है। (Main ek vidyarthi hoon aur mera bhai ek engineer hai.)',
+        english: 'I am a student and my brother is an engineer.',
+        vocab: 'Student = विद्यार्थी, Engineer = अभियंता (starts with vowel sound → an)',
+        note: 'Use "am" with I, and "is" with singular third-person subjects.'
+      },
+      {
+        id: 'tr-2',
+        category: 'Use of Is/Am/Are',
+        source: 'क्या वे लोग मेहनती और ईमानदार नहीं हैं? (Kya ve log mehnati aur imandar nahin hain?)',
+        english: 'Are they not laborious and honest?',
+        vocab: 'Laborious / Hardworking = मेहनती, Honest = ईमानदार',
+        note: 'In Yes/No interrogative sentences, bring the helping verb (Are) before the subject.'
+      },
+      {
+        id: 'tr-3',
+        category: 'Was/Were & Have/Has/Had',
+        source: 'कल मौसम बहुत सुहावना था, लेकिन आज गर्मी है। (Kal mausam bahut suhavana tha, lekin aaj garmi hai.)',
+        english: 'The weather was very pleasant yesterday, but it is hot today.',
+        vocab: 'Weather = मौसम, Pleasant = सुहावना, Yesterday = बीता हुआ कल',
+        note: 'Use "It" as an introductory subject when describing weather, time, or distance.'
+      },
+      {
+        id: 'tr-4',
+        category: 'Was/Were & Have/Has/Had',
+        source: 'मेरे पास ज्ञान है, लेकिन उसके पास अनुभव है। (Mere paas gyan hai, lekin uske paas anubhav hai.)',
+        english: 'I have knowledge, but he has experience.',
+        vocab: 'Knowledge = ज्ञान, Experience = अनुभव',
+        note: 'Possession in the present uses "have" with I/You/Plural and "has" with He/She/It/Singular.'
+      },
+      {
+        id: 'tr-5',
+        category: 'Tenses Translation',
+        source: 'वर्षा सुबह से लगातार हो रही है। (Varsha subah se lagatar ho rahi hai.)',
+        english: 'It has been raining continuously since morning.',
+        vocab: 'Rain = वर्षा होना, Continuously = लगातार, Morning = सुबह',
+        note: 'Present Perfect Continuous Tense with "since" for a definite starting point (morning).'
+      },
+      {
+        id: 'tr-6',
+        category: 'Tenses Translation',
+        source: 'डॉक्टर के आने से पहले रोगी मर चुका था। (Doctor ke aane se pehle rogi mar chuka tha.)',
+        english: 'The patient had died before the doctor came.',
+        vocab: 'Patient = रोगी, Die = मरना',
+        note: 'Classic Oxford double-action Past Perfect rule: Earlier action = Past Perfect (had + V3); Later action = Simple Past (V2).'
+      },
+      {
+        id: 'tr-7',
+        category: 'Imperative Sentences',
+        source: 'कभी झूठ मत बोलो और हमेशा बड़ों का सम्मान करो। (Kabhi jhooth mat bolo aur hamesha badon ka samman karo.)',
+        english: 'Never tell a lie and always respect your elders.',
+        vocab: 'Tell a lie = झूठ बोलना, Elders = बड़े',
+        note: 'Imperative sentences begin directly with V1 (or Never / Don’t + V1) with an implied subject "You".'
+      },
+      {
+        id: 'tr-8',
+        category: 'Idiomatic & Advanced',
+        source: 'परिश्रम ही सफलता की कुंजी है। (Parishram hi safalta ki kunji hai.)',
+        english: 'Hard work is the key to success.',
+        vocab: 'Hard work = परिश्रम, Key to = की कुंजी',
+        note: 'Note the fixed preposition: "key" takes "to" (key to success), not "of".'
+      },
+      {
+        id: 'tr-9',
+        category: 'Idiomatic & Advanced',
+        source: 'काश मैं पक्षी होता, तो आकाश में उड़ता। (Kash main pakshi hota, to aakash mein udta.)',
+        english: 'I wish I were a bird, I would fly in the sky.',
+        vocab: 'I wish = काश, Sky = आकाश',
+        note: 'Subjunctive mood: Unfulfilled imagination uses "were" even with singular subject "I".'
+      }
+    ];
+
+    const DEFAULT_MCQS = [
+      {
+        id: 'mcq-1',
+        topic: 'Tenses',
+        question: 'She _____ in this school since 2019.',
+        options: ['is teaching', 'has been teaching', 'teaches', 'taught'],
+        correct: 1,
+        explanation: 'Because "since 2019" indicates an action that began in the past and continues into the present, Present Perfect Continuous ("has been teaching") is required.'
+      },
+      {
+        id: 'mcq-2',
+        topic: 'Tenses',
+        question: 'The train _____ before we reached the station.',
+        options: ['left', 'has left', 'had left', 'was leaving'],
+        correct: 2,
+        explanation: 'When two actions occur in the past, the earlier action takes Past Perfect ("had left") and the later action takes Simple Past ("reached").'
+      },
+      {
+        id: 'mcq-3',
+        topic: 'Prepositions',
+        question: 'He is senior _____ me by two years.',
+        options: ['than', 'from', 'to', 'with'],
+        correct: 2,
+        explanation: 'Latin comparatives ending in -ior (senior, junior, superior, inferior, prior) always take the preposition "to" instead of "than".'
+      },
+      {
+        id: 'mcq-4',
+        topic: 'Prepositions',
+        question: 'She prefers tea _____ coffee.',
+        options: ['than', 'over', 'to', 'for'],
+        correct: 2,
+        explanation: 'The verb "prefer" is followed by the preposition "to" when comparing two nouns or gerunds.'
+      },
+      {
+        id: 'mcq-5',
+        topic: 'Active & Passive Voice',
+        question: 'Choose the correct Passive Voice: "Someone has stolen my pen."',
+        options: [
+          'My pen was stolen by someone.',
+          'My pen has been stolen.',
+          'My pen had been stolen.',
+          'My pen is being stolen.'
+        ],
+        correct: 1,
+        explanation: 'Present Perfect Active (has + V3) transforms into Passive using "has/have + been + V3". Indefinite agents like "someone" are omitted.'
+      },
+      {
+        id: 'mcq-6',
+        topic: 'Narration',
+        question: 'Convert to Indirect Speech: He said to me, "Where do you live?"',
+        options: [
+          'He asked me where did I live.',
+          'He asked me where I lived.',
+          'He told me where I live.',
+          'He asked me that where I lived.'
+        ],
+        correct: 1,
+        explanation: 'In Indirect Speech, "said to" changes to "asked", no conjunction "that" is used before a Wh-word, and the clause becomes assertive ("I lived").'
+      },
+      {
+        id: 'mcq-7',
+        topic: 'Articles & Modals',
+        question: 'My brother is _____ M.A. in English Literature.',
+        options: ['a', 'an', 'the', 'no article'],
+        correct: 1,
+        explanation: 'The abbreviation "M.A." begins with the consonant letter M, but its pronunciation starts with a vowel sound (/em/), so "an" is correct.'
+      },
+      {
+        id: 'mcq-8',
+        topic: 'Subject-Verb Agreement',
+        question: 'Neither the captain nor the players _____ responsible for the defeat.',
+        options: ['was', 'is', 'were', 'has been'],
+        correct: 2,
+        explanation: 'With "Neither...nor", the verb agrees with the closer subject ("players", which is plural), requiring the plural verb "were".'
+      },
+      {
+        id: 'mcq-9',
+        topic: 'Subject-Verb Agreement',
+        question: 'Each of the students _____ given a certificate by Aidil.',
+        options: ['were', 'are', 'was', 'have'],
+        correct: 2,
+        explanation: 'Distributive pronouns like "Each", "Either", and "Neither" are always singular and take a singular verb ("was").'
+      },
+      {
+        id: 'mcq-10',
+        topic: 'Articles & Modals',
+        question: 'Walk carefully lest you _____ fall.',
+        options: ['will', 'would', 'should', 'can'],
+        correct: 2,
+        explanation: 'The conjunction "lest" (meaning "for fear that") is always followed by the modal auxiliary "should".'
+      }
+    ];
+
+    /* ==========================================================================
+       2. STATE & LOCALSTORAGE PERSISTENCE
+       ========================================================================== */
+    const STORAGE_KEYS = {
+      NOTES: 'aidil_english_notes_v1',
+      TRANS: 'aidil_english_trans_v1',
+      MCQS: 'aidil_english_mcqs_v1',
+      COMPLETED: 'aidil_english_completed_v1',
+      BOOKMARKS: 'aidil_english_bookmarks_v1',
+      ADMIN_AUTH: 'aidil_english_admin_auth_v1'
+    };
+
+    let state = {
+      notes: [],
+      translations: [],
+      mcqs: [],
+      completedNotes: [],
+      bookmarkedNotes: [],
+      isAdmin: false,
+      activeView: 'home',
+      selectedGrammarCategory: 'All',
+      selectedTransCategory: 'All',
+      revealedTranslations: {},
+      userTranslationInputs: {},
+      quizState: {
+        questions: [],
+        answers: {},
+        score: 0
+      },
+      testState: {
+        active: false,
+        questions: [],
+        currentIdx: 0,
+        answers: {},
+        marked: {},
+        totalSeconds: 600,
+        remainingSeconds: 600,
+        timerInterval: null
+      }
+    };
+
+    function loadData() {
+      try {
+        const savedNotes = localStorage.getItem(STORAGE_KEYS.NOTES);
+        const savedTrans = localStorage.getItem(STORAGE_KEYS.TRANS);
+        const savedMcqs = localStorage.getItem(STORAGE_KEYS.MCQS);
+        const savedCompleted = localStorage.getItem(STORAGE_KEYS.COMPLETED);
+        const savedBookmarks = localStorage.getItem(STORAGE_KEYS.BOOKMARKS);
+        const savedAdmin = sessionStorage.getItem(STORAGE_KEYS.ADMIN_AUTH);
+
+        state.notes = savedNotes ? JSON.parse(savedNotes) : [...DEFAULT_GRAMMAR_NOTES];
+        state.translations = savedTrans ? JSON.parse(savedTrans) : [...DEFAULT_TRANSLATIONS];
+        state.mcqs = savedMcqs ? JSON.parse(savedMcqs) : [...DEFAULT_MCQS];
+        state.completedNotes = savedCompleted ? JSON.parse(savedCompleted) : [];
+        state.bookmarkedNotes = savedBookmarks ? JSON.parse(savedBookmarks) : [];
+        state.isAdmin = savedAdmin === 'true';
+
+        if (!savedNotes) localStorage.setItem(STORAGE_KEYS.NOTES, JSON.stringify(state.notes));
+        if (!savedTrans) localStorage.setItem(STORAGE_KEYS.TRANS, JSON.stringify(state.translations));
+        if (!savedMcqs) localStorage.setItem(STORAGE_KEYS.MCQS, JSON.stringify(state.mcqs));
+      } catch (e) {
+        console.error('Storage load error:', e);
+        state.notes = [...DEFAULT_GRAMMAR_NOTES];
+        state.translations = [...DEFAULT_TRANSLATIONS];
+        state.mcqs = [...DEFAULT_MCQS];
+      }
+    }
+
+    function saveData() {
+      try {
+        localStorage.setItem(STORAGE_KEYS.NOTES, JSON.stringify(state.notes));
+        localStorage.setItem(STORAGE_KEYS.TRANS, JSON.stringify(state.translations));
+        localStorage.setItem(STORAGE_KEYS.MCQS, JSON.stringify(state.mcqs));
+        localStorage.setItem(STORAGE_KEYS.COMPLETED, JSON.stringify(state.completedNotes));
+        localStorage.setItem(STORAGE_KEYS.BOOKMARKS, JSON.stringify(state.bookmarkedNotes));
+      } catch (e) {
+        showToast('Unable to save changes to browser storage.', 'error');
+      }
+      updateGlobalStats();
+    }
+
+    /* ==========================================================================
+       3. UI HELPERS (Toast & Custom Confirmation Dialog)
+       ========================================================================== */
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      const colors = {
+        success: 'bg-emerald-700 text-white border-emerald-500',
+        error: 'bg-rose-700 text-white border-rose-500',
+        info: 'bg-navy-900 text-white border-navy-700'
+      };
+      const icons = {
+        success: 'fa-circle-check',
+        error: 'fa-circle-exclamation',
+        info: 'fa-circle-info'
+      };
+      toast.className = `pointer-events-auto flex items-center gap-3 px-4 py-3 rounded-xl shadow-xl border text-sm font-medium fade-in ${colors[type] || colors.info}`;
+      toast.innerHTML = `<i class="fa-solid ${icons[type] || icons.info}"></i><span>${escapeHTML(message)}</span>`;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transition = 'opacity 0.3s ease';
+        setTimeout(() => toast.remove(), 300);
+      }, 3000);
+    }
+
+    function showConfirmModal(title, message, onConfirm) {
+      const modal = document.getElementById('confirm-modal');
+      document.getElementById('confirm-title').textContent = title;
+      document.getElementById('confirm-message').textContent = message;
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+
+      const cancelBtn = document.getElementById('confirm-cancel-btn');
+      const okBtn = document.getElementById('confirm-ok-btn');
+
+      const cleanup = () => {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+        cancelBtn.onclick = null;
+        okBtn.onclick = null;
+      };
+
+      cancelBtn.onclick = cleanup;
+      okBtn.onclick = () => {
+        cleanup();
+        onConfirm();
+      };
+    }
+
+    function escapeHTML(str) {
+      if (typeof str !== 'string') return '';
+      return str.replace(/[&<>"']/g, m => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[m]));
+    }
+
+    /* ==========================================================================
+       4. NAVIGATION & GLOBAL STATS
+       ========================================================================== */
+    function navigate(viewName) {
+      state.activeView = viewName;
+
+      // Hide all views
+      document.querySelectorAll('.view-section').forEach(sec => sec.classList.add('hidden'));
+      const target = document.getElementById(`view-${viewName}`);
+      if (target) target.classList.remove('hidden');
+
+      // Update active nav styles
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        const isCurrent = btn.getAttribute('data-nav') === viewName;
+        if (viewName === 'admin' && btn.getAttribute('data-nav') === 'admin') {
+          btn.classList.add('ring-2', 'ring-gold-400');
+        } else {
+          btn.classList.remove('ring-2', 'ring-gold-400');
+        }
+        if (btn.getAttribute('data-nav') !== 'admin') {
+          btn.className = isCurrent
+            ? 'nav-btn px-3.5 py-2 rounded-xl text-sm font-semibold transition flex items-center gap-2 bg-emerald-600 text-white shadow-sm'
+            : 'nav-btn px-3.5 py-2 rounded-xl text-sm font-medium transition flex items-center gap-2 text-slate-200 hover:bg-navy-800 hover:text-white';
+        }
+      });
+
+      document.querySelectorAll('.mobile-nav-btn').forEach(btn => {
+        const isCurrent = btn.getAttribute('data-nav') === viewName;
+        btn.classList.toggle('bg-navy-700', isCurrent);
+        btn.classList.toggle('text-white', isCurrent);
+      });
+
+      // Trigger section renders
+      if (viewName === 'home') updateGlobalStats();
+      if (viewName === 'grammar') {
+        renderGrammarCategories();
+        renderGrammarNotes();
+      }
+      if (viewName === 'translation') {
+        renderTranslationCategories();
+        renderTranslations();
+      }
+      if (viewName === 'quiz') {
+        populateQuizTopics();
+        initPracticeQuiz();
+      }
+      if (viewName === 'test') {
+        document.getElementById('test-intro-qcount').textContent = state.mcqs.length;
+      }
+      if (viewName === 'admin') {
+        renderAdminView();
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobile-menu');
+      menu.classList.toggle('hidden');
+    }
+
+    function updateGlobalStats() {
+      document.getElementById('stat-notes-count').textContent = state.notes.length;
+      document.getElementById('stat-trans-count').textContent = state.translations.length;
+      document.getElementById('stat-quiz-count').textContent = state.mcqs.length;
+
+      const validCompleted = state.completedNotes.filter(id => state.notes.some(n => n.id === id));
+      const pct = state.notes.length > 0 ? Math.round((validCompleted.length / state.notes.length) * 100) : 0;
+      document.getElementById('stat-completed-count').textContent = `${pct}%`;
+
+      // Header Admin icon status
+      const hIcon = document.getElementById('header-admin-icon');
+      const mIcon = document.getElementById('mobile-admin-icon');
+      if (state.isAdmin) {
+        hIcon.className = 'fa-solid fa-lock-open text-xs text-emerald-400';
+        mIcon.className = 'fa-solid fa-lock-open text-emerald-400';
+      } else {
+        hIcon.className = 'fa-solid fa-lock text-xs';
+        mIcon.className = 'fa-solid fa-lock';
+      }
+    }
+
+    /* ==========================================================================
+       5. GRAMMAR NOTES MODULE
+       ========================================================================== */
+    const GRAMMAR_CATEGORIES = [
+      'All',
+      'Parts of Speech',
+      'Tenses',
+      'Active & Passive Voice',
+      'Direct & Indirect Narration',
+      'Articles & Prepositions',
+      'Modals',
+      'Conditionals',
+      'Subject-Verb Agreement'
+    ];
+
+    function renderGrammarCategories() {
+      const container = document.getElementById('grammar-category-pills');
+      container.innerHTML = GRAMMAR_CATEGORIES.map(cat => {
+        const active = state.selectedGrammarCategory === cat;
+        return `
+          <button onclick="selectGrammarCategory('${cat}')"
+            class="px-3.5 py-1.5 rounded-xl text-xs font-semibold transition ${
+              active
+                ? 'bg-navy-900 text-white shadow-sm'
+                : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+            }">
+            ${escapeHTML(cat)}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectGrammarCategory(cat) {
+      state.selectedGrammarCategory = cat;
+      renderGrammarCategories();
+      renderGrammarNotes();
+    }
+
+    function toggleNoteComplete(id) {
+      if (state.completedNotes.includes(id)) {
+        state.completedNotes = state.completedNotes.filter(item => item !== id);
+        showToast('Marked as incomplete', 'info');
+      } else {
+        state.completedNotes.push(id);
+        showToast('Chapter marked as Completed!', 'success');
+      }
+      saveData();
+      renderGrammarNotes();
+    }
+
+    function toggleNoteBookmark(id) {
+      if (state.bookmarkedNotes.includes(id)) {
+        state.bookmarkedNotes = state.bookmarkedNotes.filter(item => item !== id);
+        showToast('Removed from bookmarks', 'info');
+      } else {
+        state.bookmarkedNotes.push(id);
+        showToast('Bookmarked for quick revision!', 'success');
+      }
+      saveData();
+      renderGrammarNotes();
+    }
+
+    function renderGrammarNotes() {
+      const searchVal = (document.getElementById('grammar-search')?.value || '').toLowerCase().trim();
+      const onlyBookmarked = document.getElementById('grammar-only-bookmarked')?.checked || false;
+
+      // Update progress header
+      const validCompleted = state.completedNotes.filter(id => state.notes.some(n => n.id === id));
+      const pct = state.notes.length ? Math.round((validCompleted.length / state.notes.length) * 100) : 0;
+      document.getElementById('grammar-progress-text').textContent = `${validCompleted.length} / ${state.notes.length} Completed`;
+      document.getElementById('grammar-progress-pct').textContent = `${pct}%`;
+
+      const filtered = state.notes.filter(note => {
+        const matchesCat = state.selectedGrammarCategory === 'All' || note.category === state.selectedGrammarCategory;
+        const matchesBookmark = !onlyBookmarked || state.bookmarkedNotes.includes(note.id);
+        const matchesSearch = !searchVal ||
+          note.title.toLowerCase().includes(searchVal) ||
+          note.category.toLowerCase().includes(searchVal) ||
+          note.formula.toLowerCase().includes(searchVal) ||
+          note.explanation.toLowerCase().includes(searchVal) ||
+          note.examples.some(ex => ex.toLowerCase().includes(searchVal));
+        return matchesCat && matchesBookmark && matchesSearch;
+      });
+
+      const grid = document.getElementById('grammar-notes-grid');
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full bg-white rounded-2xl p-10 text-center border border-slate-200">
+            <i class="fa-solid fa-folder-open text-4xl text-slate-300 mb-3"></i>
+            <h3 class="font-bold text-navy-900">No matching grammar notes found</h3>
+            <p class="text-sm text-slate-500 mt-1">Try clearing your search filter or selecting "All" categories.</p>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(note => {
+        const isDone = state.completedNotes.includes(note.id);
+        const isBookmarked = state.bookmarkedNotes.includes(note.id);
+        return `
+          <article class="bg-white rounded-2xl shadow-sm border ${isDone ? 'border-emerald-300' : 'border-slate-200'} overflow-hidden flex flex-col justify-between transition hover:shadow-md">
+            <div class="p-6">
+              <!-- Card Top Header -->
+              <div class="flex items-start justify-between gap-3 mb-3">
+                <span class="inline-block px-3 py-1 rounded-lg bg-navy-900/5 text-navy-900 text-xs font-bold">
+                  ${escapeHTML(note.category)}
+                </span>
+                <div class="flex items-center gap-1.5">
+                  <button onclick="toggleNoteBookmark('${note.id}')" title="Bookmark Note"
+                    class="p-2 rounded-lg border ${isBookmarked ? 'bg-amber-50 border-amber-300 text-amber-500' : 'border-slate-200 text-slate-400 hover:text-amber-500'} transition">
+                    <i class="fa-${isBookmarked ? 'solid' : 'regular'} fa-bookmark"></i>
+                  </button>
+                  <button onclick="toggleNoteComplete('${note.id}')"
+                    class="px-3 py-1.5 rounded-lg text-xs font-semibold border transition flex items-center gap-1.5 ${
+                      isDone
+                        ? 'bg-emerald-600 border-emerald-600 text-white'
+                        : 'bg-white border-slate-300 text-slate-600 hover:border-emerald-600 hover:text-emerald-700'
+                    }">
+                    <i class="fa-solid ${isDone ? 'fa-circle-check' : 'fa-check'}"></i>
+                    ${isDone ? 'Completed' : 'Mark Done'}
+                  </button>
+                </div>
+              </div>
+
+              <h3 class="font-serif text-xl font-bold text-navy-900 mb-3">${escapeHTML(note.title)}</h3>
+
+              <!-- Formula Box -->
+              <div class="p-3.5 rounded-xl bg-slate-900 text-gold-400 font-mono text-xs sm:text-sm mb-4 overflow-x-auto">
+                <span class="text-[10px] uppercase tracking-wider text-slate-400 block mb-1">Structure / Rule Formula:</span>
+                ${escapeHTML(note.formula)}
+              </div>
+
+              <!-- Explanation -->
+              <p class="text-sm text-slate-700 leading-relaxed mb-4">${escapeHTML(note.explanation)}</p>
+
+              <!-- Examples -->
+              <div class="bg-emerald-50/70 border border-emerald-200/80 rounded-xl p-4 mb-4">
+                <p class="text-xs font-bold uppercase tracking-wider text-emerald-800 mb-2">
+                  <i class="fa-solid fa-pen-nib mr-1"></i> Key Examples:
+                </p>
+                <ul class="space-y-1.5 text-sm text-slate-800">
+                  ${note.examples.map(ex => `<li class="flex items-start gap-2"><span class="text-emerald-600 font-bold">•</span><span>${escapeHTML(ex)}</span></li>`).join('')}
+                </ul>
+              </div>
+            </div>
+
+            <!-- Common Mistake / Exam Tip Footer -->
+            ${note.tip ? `
+              <div class="px-6 py-3.5 bg-amber-50/80 border-t border-amber-200/70 flex items-start gap-2.5 text-xs text-amber-900">
+                <i class="fa-solid fa-lightbulb text-amber-500 mt-0.5 shrink-0"></i>
+                <div><strong>Aidil's Exam Tip:</strong> ${escapeHTML(note.tip)}</div>
+              </div>
+            ` : ''}
+          </article>
+        `;
+      }).join('');
+    }
+
+    /* ==========================================================================
+       6. OXFORD ENGLISH TRANSLATION MODULE
+       ========================================================================== */
+    const TRANSLATION_CATEGORIES = [
+      'All',
+      'Use of Is/Am/Are',
+      'Was/Were & Have/Has/Had',
+      'Tenses Translation',
+      'Imperative Sentences',
+      'Idiomatic & Advanced'
+    ];
+
+    function renderTranslationCategories() {
+      const container = document.getElementById('translation-category-pills');
+      container.innerHTML = TRANSLATION_CATEGORIES.map(cat => {
+        const active = state.selectedTransCategory === cat;
+        return `
+          <button onclick="selectTransCategory('${cat}')"
+            class="px-3.5 py-1.5 rounded-xl text-xs font-semibold transition ${
+              active
+                ? 'bg-amber-600 text-white shadow-sm'
+                : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+            }">
+            ${escapeHTML(cat)}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectTransCategory(cat) {
+      state.selectedTransCategory = cat;
+      renderTranslationCategories();
+      renderTranslations();
+    }
+
+    function toggleRevealTranslation(id) {
+      state.revealedTranslations[id] = !state.revealedTranslations[id];
+      renderTranslations();
+    }
+
+    function revealAllTranslations(show) {
+      state.translations.forEach(item => {
+        state.revealedTranslations[item.id] = show;
+      });
+      renderTranslations();
+    }
+
+    function saveUserTranslationInput(id, val) {
+      state.userTranslationInputs[id] = val;
+    }
+
+    function checkTranslationSimilarity(userStr, targetStr) {
+      const normalize = s => s.toLowerCase().replace(/[^a-z0-9\s]/g, '').trim().replace(/\s+/g, ' ');
+      const u = normalize(userStr);
+      const t = normalize(targetStr);
+      if (!u) return 'empty';
+      if (u === t) return 'exact';
+      const uWords = new Set(u.split(' '));
+      const tWords = t.split(' ');
+      const matches = tWords.filter(w => uWords.has(w)).length;
+      return (matches / tWords.length) >= 0.6 ? 'close' : 'different';
+    }
+
+    function renderTranslations() {
+      const searchVal = (document.getElementById('trans-search')?.value || '').toLowerCase().trim();
+      const filtered = state.translations.filter(item => {
+        const matchCat = state.selectedTransCategory === 'All' || item.category === state.selectedTransCategory;
+        const matchSearch = !searchVal ||
+          item.source.toLowerCase().includes(searchVal) ||
+          item.english.toLowerCase().includes(searchVal) ||
+          item.vocab.toLowerCase().includes(searchVal);
+        return matchCat && matchSearch;
+      });
+
+      const list = document.getElementById('translation-list');
+      if (filtered.length === 0) {
+        list.innerHTML = `
+          <div class="bg-white rounded-2xl p-10 text-center border border-slate-200">
+            <p class="font-bold text-navy-900">No translation exercises found in this category.</p>
+          </div>
+        `;
+        return;
+      }
+
+      list.innerHTML = filtered.map((item, index) => {
+        const isRevealed = !!state.revealedTranslations[item.id];
+        const userVal = state.userTranslationInputs[item.id] || '';
+        const status = isRevealed ? checkTranslationSimilarity(userVal, item.english) : null;
+
+        return `
+          <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 transition hover:border-amber-300">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <div class="flex items-center gap-2">
+                <span class="w-7 h-7 rounded-lg bg-navy-900 text-white text-xs font-bold flex items-center justify-center">${index + 1}</span>
+                <span class="px-3 py-1 rounded-lg bg-amber-50 text-amber-800 border border-amber-200 text-xs font-bold">${escapeHTML(item.category)}</span>
+              </div>
+              <span class="text-xs text-slate-400 font-medium">Oxford Standard Practice</span>
+            </div>
+
+            <!-- Source Sentence -->
+            <p class="text-base sm:text-lg font-bold text-navy-900 mb-4 leading-relaxed">
+              ${escapeHTML(item.source)}
+            </p>
+
+            <!-- Student Input Area -->
+            <div class="flex flex-col sm:flex-row gap-3 mb-3">
+              <input type="text"
+                value="${escapeHTML(userVal)}"
+                oninput="saveUserTranslationInput('${item.id}', this.value)"
+                onkeydown="if(event.key==='Enter') toggleRevealTranslation('${item.id}')"
+                placeholder="Type your English translation here..."
+                class="flex-grow px-4 py-3 rounded-xl border border-slate-300 focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 outline-none text-sm" />
+              <button onclick="toggleRevealTranslation('${item.id}')"
+                class="px-5 py-3 rounded-xl font-semibold text-sm transition shrink-0 flex items-center justify-center gap-2 ${
+                  isRevealed
+                    ? 'bg-slate-800 text-white hover:bg-slate-900'
+                    : 'bg-emerald-600 text-white hover:bg-emerald-700 shadow-sm'
+                }">
+                <i class="fa-solid ${isRevealed ? 'fa-eye-slash' : 'fa-check-double'}"></i>
+                ${isRevealed ? 'Hide Answer' : 'Check / Reveal Answer'}
+              </button>
+            </div>
+
+            <!-- Vocabulary Hints Bar -->
+            <div class="text-xs text-slate-600 bg-slate-50 px-3.5 py-2 rounded-xl border border-slate-200/80 inline-flex items-center gap-2">
+              <i class="fa-solid fa-spell-check text-amber-600"></i>
+              <span><strong>Vocabulary Hints:</strong> ${escapeHTML(item.vocab)}</span>
+            </div>
+
+            <!-- Revealed Oxford Answer Panel -->
+            ${isRevealed ? `
+              <div class="mt-4 p-4 rounded-xl bg-emerald-50 border border-emerald-200 fade-in space-y-2">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="text-xs font-bold uppercase tracking-wider text-emerald-800">
+                    <i class="fa-solid fa-award mr-1"></i> Standard Oxford Translation:
+                  </span>
+                  ${status === 'exact' ? '<span class="px-2.5 py-0.5 rounded-full bg-emerald-600 text-white text-xs font-bold">Exact Match!</span>' : ''}
+                  ${status === 'close' ? '<span class="px-2.5 py-0.5 rounded-full bg-amber-500 text-white text-xs font-bold">Very Close! Compare phrasing</span>' : ''}
+                </div>
+                <p class="text-base font-bold text-emerald-950 font-serif">${escapeHTML(item.english)}</p>
+                ${item.note ? `<p class="text-xs text-emerald-800 pt-1 border-t border-emerald-200/70"><strong>Grammar Note:</strong> ${escapeHTML(item.note)}</p>` : ''}
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }).join('');
+    }
+
+    /* ==========================================================================
+       7. INTERACTIVE PRACTICE QUIZ MODULE
+       ========================================================================== */
+    function populateQuizTopics() {
+      const select = document.getElementById('quiz-topic-select');
+      const topics = ['All Topics (Mixed Grammar)', ...new Set(state.mcqs.map(q => q.topic))];
+      const currentVal = select.value;
+      select.innerHTML = topics.map(t => `<option value="${escapeHTML(t)}">${escapeHTML(t)}</option>`).join('');
+      if (topics.includes(currentVal)) select.value = currentVal;
+    }
+
+    function initPracticeQuiz() {
+      const topic = document.getElementById('quiz-topic-select').value;
+      const filtered = (!topic || topic.startsWith('All Topics'))
+        ? [...state.mcqs]
+        : state.mcqs.filter(q => q.topic === topic);
+
+      state.quizState = {
+        questions: filtered,
+        answers: {},
+        score: 0
+      };
+      renderPracticeQuiz();
+    }
+
+    function selectQuizOption(qId, optIdx) {
+      if (state.quizState.answers[qId] !== undefined) return; // Lock once answered
+      state.quizState.answers[qId] = optIdx;
+
+      const q = state.quizState.questions.find(item => item.id === qId);
+      if (q && q.correct === optIdx) {
+        state.quizState.score += 1;
+      }
+      renderPracticeQuiz();
+    }
+
+    function renderPracticeQuiz() {
+      const { questions, answers, score } = state.quizState;
+      document.getElementById('quiz-live-score').textContent = `${score} / ${questions.length}`;
+
+      const container = document.getElementById('practice-quiz-container');
+      if (questions.length === 0) {
+        container.innerHTML = `<div class="bg-white rounded-2xl p-8 text-center border border-slate-200">No questions available for this topic yet.</div>`;
+        return;
+      }
+
+      const letters = ['A', 'B', 'C', 'D'];
+      container.innerHTML = questions.map((q, idx) => {
+        const chosen = answers[q.id];
+        const isAnswered = chosen !== undefined;
+
+        return `
+          <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="text-xs font-bold text-blue-700 bg-blue-50 px-3 py-1 rounded-lg">Question ${idx + 1} • ${escapeHTML(q.topic)}</span>
+              ${isAnswered
+                ? (chosen === q.correct
+                    ? '<span class="text-xs font-bold text-emerald-700"><i class="fa-solid fa-circle-check"></i> Correct (+1)</span>'
+                    : '<span class="text-xs font-bold text-rose-600"><i class="fa-solid fa-circle-xmark"></i> Incorrect</span>')
+                : '<span class="text-xs text-slate-400">Select an option</span>'}
+            </div>
+
+            <p class="text-base font-bold text-navy-900 mb-4">${escapeHTML(q.question)}</p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              ${q.options.map((opt, optIdx) => {
+                let btnStyle = 'border-slate-200 bg-slate-50/60 hover:bg-slate-100 text-slate-800';
+                let iconHTML = `<span class="w-6 h-6 rounded-full bg-white border border-slate-300 text-xs font-bold flex items-center justify-center shrink-0">${letters[optIdx]}</span>`;
+
+                if (isAnswered) {
+                  if (optIdx === q.correct) {
+                    btnStyle = 'border-emerald-500 bg-emerald-50 text-emerald-950 font-semibold ring-1 ring-emerald-500';
+                    iconHTML = `<span class="w-6 h-6 rounded-full bg-emerald-600 text-white text-xs flex items-center justify-center shrink-0"><i class="fa-solid fa-check"></i></span>`;
+                  } else if (optIdx === chosen) {
+                    btnStyle = 'border-rose-500 bg-rose-50 text-rose-950 font-semibold ring-1 ring-rose-500';
+                    iconHTML = `<span class="w-6 h-6 rounded-full bg-rose-600 text-white text-xs flex items-center justify-center shrink-0"><i class="fa-solid fa-xmark"></i></span>`;
+                  } else {
+                    btnStyle = 'border-slate-200 bg-white opacity-60 text-slate-500';
+                  }
+                }
+
+                return `
+                  <button onclick="selectQuizOption('${q.id}', ${optIdx})" ${isAnswered ? 'disabled' : ''}
+                    class="w-full text-left p-3.5 rounded-xl border text-sm transition flex items-center gap-3 ${btnStyle}">
+                    ${iconHTML}
+                    <span>${escapeHTML(opt)}</span>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+
+            ${isAnswered ? `
+              <div class="mt-4 p-4 rounded-xl bg-blue-50/80 border border-blue-200 text-xs sm:text-sm text-navy-900 fade-in">
+                <strong class="text-blue-800"><i class="fa-solid fa-lightbulb mr-1"></i> Explanation:</strong> ${escapeHTML(q.explanation)}
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }).join('');
+    }
+
+    /* ==========================================================================
+       8. TIMED FULL MOCK TEST MODULE
+       ========================================================================== */
+    function startMockTest() {
+      if (state.mcqs.length === 0) {
+        showToast('No questions available in the question bank.', 'error');
+        return;
+      }
+      const duration = parseInt(document.getElementById('test-duration-select').value, 10) || 600;
+      clearInterval(state.testState.timerInterval);
+
+      state.testState = {
+        active: true,
+        questions: [...state.mcqs],
+        currentIdx: 0,
+        answers: {},
+        marked: {},
+        totalSeconds: duration,
+        remainingSeconds: duration,
+        timerInterval: null
+      };
+
+      document.getElementById('test-intro-screen').classList.add('hidden');
+      document.getElementById('test-result-screen').classList.add('hidden');
+      document.getElementById('test-active-screen').classList.remove('hidden');
+
+      updateTestTimerDisplay();
+      state.testState.timerInterval = setInterval(() => {
+        state.testState.remainingSeconds -= 1;
+        updateTestTimerDisplay();
+        if (state.testState.remainingSeconds <= 0) {
+          clearInterval(state.testState.timerInterval);
+          showToast('Time is up! Submitting your exam automatically.', 'info');
+          submitMockTest();
+        }
+      }, 1000);
+
+      renderTestQuestion();
+      renderTestPalette();
+    }
+
+    function updateTestTimerDisplay() {
+      const rem = Math.max(0, state.testState.remainingSeconds);
+      const mins = String(Math.floor(rem / 60)).padStart(2, '0');
+      const secs = String(rem % 60).padStart(2, '0');
+      const display = document.getElementById('test-timer-display');
+      const box = document.getElementById('test-timer-box');
+      display.textContent = `${mins}:${secs}`;
+
+      if (rem <= 60) {
+        box.className = 'px-4 py-2 rounded-xl bg-rose-50 border border-rose-300 text-rose-700 font-mono font-bold text-base flex items-center gap-2 animate-pulse';
+      } else {
+        box.className = 'px-4 py-2 rounded-xl bg-amber-50 border border-amber-300 text-amber-800 font-mono font-bold text-base flex items-center gap-2';
+      }
+    }
+
+    function renderTestQuestion() {
+      const { questions, currentIdx, answers, marked } = state.testState;
+      const q = questions[currentIdx];
+      const letters = ['A', 'B', 'C', 'D'];
+
+      document.getElementById('test-q-number').textContent = `Question ${currentIdx + 1} of ${questions.length}`;
+      document.getElementById('test-q-topic').textContent = q.topic;
+      document.getElementById('test-q-text').textContent = q.question;
+
+      const selectedOpt = answers[q.id];
+      document.getElementById('test-options-list').innerHTML = q.options.map((opt, idx) => {
+        const isSelected = selectedOpt === idx;
+        return `
+          <button onclick="selectTestOption(${idx})"
+            class="w-full text-left p-4 rounded-xl border text-sm transition flex items-center gap-3.5 ${
+              isSelected
+                ? 'border-navy-900 bg-navy-900/5 font-bold text-navy-900 ring-1 ring-navy-900'
+                : 'border-slate-200 hover:bg-slate-50 text-slate-700'
+            }">
+            <span class="w-7 h-7 rounded-full text-xs font-bold flex items-center justify-center shrink-0 ${
+              isSelected ? 'bg-navy-900 text-white' : 'bg-slate-100 text-slate-600'
+            }">${letters[idx]}</span>
+            <span>${escapeHTML(opt)}</span>
+          </button>
+        `;
+      }).join('');
+
+      const markBtn = document.getElementById('test-mark-btn');
+      if (marked[q.id]) {
+        markBtn.className = 'px-4 py-2.5 rounded-xl bg-amber-500 text-white text-xs font-semibold transition flex items-center gap-1.5';
+        markBtn.innerHTML = '<i class="fa-solid fa-flag"></i> Marked';
+      } else {
+        markBtn.className = 'px-4 py-2.5 rounded-xl border border-amber-300 bg-amber-50 text-amber-800 hover:bg-amber-100 text-xs font-semibold transition flex items-center gap-1.5';
+        markBtn.innerHTML = '<i class="fa-solid fa-flag"></i> Mark for Review';
+      }
+
+      document.getElementById('test-prev-btn').disabled = currentIdx === 0;
+      document.getElementById('test-prev-btn').classList.toggle('opacity-40', currentIdx === 0);
+      document.getElementById('test-next-btn').innerHTML = currentIdx === questions.length - 1
+        ? 'Finish &amp; Review <i class="fa-solid fa-check ml-1"></i>'
+        : 'Save &amp; Next <i class="fa-solid fa-chevron-right ml-1"></i>';
+    }
+
+    function selectTestOption(optIdx) {
+      const q = state.testState.questions[state.testState.currentIdx];
+      state.testState.answers[q.id] = optIdx;
+      renderTestQuestion();
+      renderTestPalette();
+    }
+
+    function clearTestResponse() {
+      const q = state.testState.questions[state.testState.currentIdx];
+      delete state.testState.answers[q.id];
+      renderTestQuestion();
+      renderTestPalette();
+    }
+
+    function toggleMarkReview() {
+      const q = state.testState.questions[state.testState.currentIdx];
+      state.testState.marked[q.id] = !state.testState.marked[q.id];
+      renderTestQuestion();
+      renderTestPalette();
+    }
+
+    function prevTestQuestion() {
+      if (state.testState.currentIdx > 0) {
+        state.testState.currentIdx -= 1;
+        renderTestQuestion();
+        renderTestPalette();
+      }
+    }
+
+    function nextTestQuestion() {
+      if (state.testState.currentIdx < state.testState.questions.length - 1) {
+        state.testState.currentIdx += 1;
+        renderTestQuestion();
+        renderTestPalette();
+      } else {
+        confirmSubmitTest();
+      }
+    }
+
+    function jumpToTestQuestion(idx) {
+      state.testState.currentIdx = idx;
+      renderTestQuestion();
+      renderTestPalette();
+    }
+
+    function renderTestPalette() {
+      const { questions, currentIdx, answers, marked } = state.testState;
+      const grid = document.getElementById('test-palette-grid');
+      grid.innerHTML = questions.map((q, idx) => {
+        const isCurrent = idx === currentIdx;
+        const isAnswered = answers[q.id] !== undefined;
+        const isMarked = !!marked[q.id];
+
+        let style = 'bg-slate-100 border-slate-300 text-slate-700';
+        if (isMarked) style = 'bg-amber-400 border-amber-500 text-navy-900 font-bold';
+        else if (isAnswered) style = 'bg-emerald-600 border-emerald-700 text-white font-bold';
+
+        if (isCurrent) style += ' ring-2 ring-navy-900 ring-offset-1';
+
+        return `
+          <button onclick="jumpToTestQuestion(${idx})" class="h-10 rounded-xl border text-xs transition ${style}">
+            ${idx + 1}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function confirmSubmitTest() {
+      const total = state.testState.questions.length;
+      const answeredCount = Object.keys(state.testState.answers).length;
+      showConfirmModal(
+        'Submit Mock Examination?',
+        `You have answered ${answeredCount} out of ${total} questions. Once submitted, you cannot change your answers.`,
+        submitMockTest
+      );
+    }
+
+    function submitMockTest() {
+      clearInterval(state.testState.timerInterval);
+      state.testState.active = false;
+
+      const { questions, answers, totalSeconds, remainingSeconds } = state.testState;
+      let score = 0;
+      let attempted = 0;
+
+      questions.forEach(q => {
+        if (answers[q.id] !== undefined) {
+          attempted += 1;
+          if (answers[q.id] === q.correct) score += 1;
+        }
+      });
+
+      const accuracy = attempted > 0 ? Math.round((score / attempted) * 100) : 0;
+      const timeUsed = Math.max(1, totalSeconds - remainingSeconds);
+      const mins = String(Math.floor(timeUsed / 60)).padStart(2, '0');
+      const secs = String(timeUsed % 60).padStart(2, '0');
+
+      document.getElementById('res-score').textContent = `${score} / ${questions.length}`;
+      document.getElementById('res-accuracy').textContent = `${accuracy}%`;
+      document.getElementById('res-time').textContent = `${mins}:${secs}`;
+      document.getElementById('res-attempted').textContent = `${attempted} / ${questions.length}`;
+
+      const pct = Math.round((score / questions.length) * 100);
+      const badge = document.getElementById('result-performance-badge');
+      if (pct >= 80) badge.textContent = 'Distinction • Master Scholar';
+      else if (pct >= 50) badge.textContent = 'Good Effort • Keep Practicing';
+      else badge.textContent = 'Needs Revision • Review Grammar Notes';
+
+      // Render detailed answer key
+      const letters = ['A', 'B', 'C', 'D'];
+      document.getElementById('test-review-list').innerHTML = questions.map((q, idx) => {
+        const userAns = answers[q.id];
+        const isCorrect = userAns === q.correct;
+        const isUnattempted = userAns === undefined;
+
+        return `
+          <div class="bg-white rounded-2xl p-5 shadow-sm border ${isCorrect ? 'border-emerald-300' : (isUnattempted ? 'border-slate-200' : 'border-rose-300')}">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <span class="text-xs font-bold text-slate-500">Q${idx + 1} • ${escapeHTML(q.topic)}</span>
+              ${isCorrect
+                ? '<span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">Correct (+1)</span>'
+                : (isUnattempted
+                    ? '<span class="px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600 text-xs font-bold">Unattempted (0)</span>'
+                    : '<span class="px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-800 text-xs font-bold">Incorrect (0)</span>')}
+            </div>
+            <p class="font-bold text-navy-900 text-sm sm:text-base mb-3">${escapeHTML(q.question)}</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs sm:text-sm mb-3">
+              <div class="p-2.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900">
+                <strong>Correct Answer:</strong> (${letters[q.correct]}) ${escapeHTML(q.options[q.correct])}
+              </div>
+              <div class="p-2.5 rounded-xl ${isCorrect ? 'bg-emerald-50 border-emerald-200 text-emerald-900' : 'bg-slate-50 border-slate-200 text-slate-700'}">
+                <strong>Your Selection:</strong> ${isUnattempted ? 'Not Answered' : `(${letters[userAns]}) ${escapeHTML(q.options[userAns])}`}
+              </div>
+            </div>
+            <p class="text-xs text-slate-600 bg-blue-50/60 p-3 rounded-xl border border-blue-100">
+              <strong class="text-blue-800">Explanation:</strong> ${escapeHTML(q.explanation)}
+            </p>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('test-active-screen').classList.add('hidden');
+      document.getElementById('test-result-screen').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function resetTestToIntro() {
+      document.getElementById('test-result-screen').classList.add('hidden');
+      document.getElementById('test-active-screen').classList.add('hidden');
+      document.getElementById('test-intro-screen').classList.remove('hidden');
+      document.getElementById('test-intro-qcount').textContent = state.mcqs.length;
+    }
+
+    /* ==========================================================================
+       9. ADMIN PANEL MODULE (Auth + Full CRUD + LocalStorage Persistence)
+       ========================================================================== */
+    function autoFillAdmin() {
+      document.getElementById('admin-username').value = 'admin';
+      document.getElementById('admin-password').value = 'aidil123';
+      document.getElementById('admin-login-error').classList.add('hidden');
+    }
+
+    function handleAdminLogin(e) {
+      e.preventDefault();
+      const user = document.getElementById('admin-username').value.trim();
+      const pass = document.getElementById('admin-password').value.trim();
+
+      if (user === 'admin' && pass === 'aidil123') {
+        state.isAdmin = true;
+        sessionStorage.setItem(STORAGE_KEYS.ADMIN_AUTH, 'true');
+        document.getElementById('admin-login-error').classList.add('hidden');
+        updateGlobalStats();
+        renderAdminView();
+        showToast('Welcome back, Aidil! Admin Panel unlocked.', 'success');
+      } else {
+        document.getElementById('admin-login-error').classList.remove('hidden');
+      }
+    }
+
+    function handleAdminLogout() {
+      state.isAdmin = false;
+      sessionStorage.removeItem(STORAGE_KEYS.ADMIN_AUTH);
+      updateGlobalStats();
+      renderAdminView();
+      showToast('Admin session locked.', 'info');
+    }
+
+    function renderAdminView() {
+      const loginBox = document.getElementById('admin-login-box');
+      const dashBox = document.getElementById('admin-dashboard');
+
+      if (!state.isAdmin) {
+        loginBox.classList.remove('hidden');
+        dashBox.classList.add('hidden');
+        return;
+      }
+
+      loginBox.classList.add('hidden');
+      dashBox.classList.remove('hidden');
+
+      // Update Dashboard Counters
+      document.getElementById('admin-count-notes').textContent = state.notes.length;
+      document.getElementById('admin-count-trans').textContent = state.translations.length;
+      document.getElementById('admin-count-mcqs').textContent = state.mcqs.length;
+
+      renderAdminLists();
+    }
+
+    function switchAdminTab(tab) {
+      ['notes', 'trans', 'mcqs'].forEach(t => {
+        const panel = document.getElementById(`admin-panel-${t}`);
+        const btn = document.getElementById(`admin-tab-${t}`);
+        if (t === tab) {
+          panel.classList.remove('hidden');
+          btn.className = 'admin-tab-btn px-6 py-4 text-sm font-bold border-b-2 border-emerald-600 text-emerald-700 bg-white whitespace-nowrap';
+        } else {
+          panel.classList.add('hidden');
+          btn.className = 'admin-tab-btn px-6 py-4 text-sm font-semibold border-b-2 border-transparent text-slate-600 hover:text-navy-900 whitespace-nowrap';
+        }
+      });
+    }
+
+    function adminAddGrammarNote(e) {
+      e.preventDefault();
+      const title = document.getElementById('new-note-title').value.trim();
+      const category = document.getElementById('new-note-category').value;
+      const formula = document.getElementById('new-note-formula').value.trim();
+      const explanation = document.getElementById('new-note-explanation').value.trim();
+      const examplesRaw = document.getElementById('new-note-examples').value.trim();
+      const tip = document.getElementById('new-note-tip').value.trim();
+
+      const examples = examplesRaw.split('\n').map(s => s.trim()).filter(Boolean);
+      if (!title || !formula || !explanation || examples.length === 0) return;
+
+      const newNote = {
+        id: 'gn-' + Date.now(),
+        title,
+        category,
+        formula,
+        explanation,
+        examples,
+        tip
+      };
+
+      state.notes.unshift(newNote);
+      saveData();
+      e.target.reset();
+      renderAdminView();
+      showToast('New Grammar Note published live!', 'success');
+    }
+
+    function adminAddTranslation(e) {
+      e.preventDefault();
+      const category = document.getElementById('new-trans-category').value;
+      const source = document.getElementById('new-trans-source').value.trim();
+      const english = document.getElementById('new-trans-english').value.trim();
+      const vocab = document.getElementById('new-trans-vocab').value.trim();
+      const note = document.getElementById('new-trans-note').value.trim();
+
+      if (!source || !english || !vocab) return;
+
+      state.translations.unshift({
+        id: 'tr-' + Date.now(),
+        category,
+        source,
+        english,
+        vocab,
+        note
+      });
+
+      saveData();
+      e.target.reset();
+      renderAdminView();
+      showToast('Oxford Translation Exercise added!', 'success');
+    }
+
+    function adminAddMCQ(e) {
+      e.preventDefault();
+      const topic = document.getElementById('new-mcq-topic').value;
+      const question = document.getElementById('new-mcq-question').value.trim();
+      const options = [
+        document.getElementById('new-mcq-opt0').value.trim(),
+        document.getElementById('new-mcq-opt1').value.trim(),
+        document.getElementById('new-mcq-opt2').value.trim(),
+        document.getElementById('new-mcq-opt3').value.trim()
+      ];
+      const correct = parseInt(document.getElementById('new-mcq-correct').value, 10);
+      const explanation = document.getElementById('new-mcq-explanation').value.trim();
+
+      if (!question || options.some(o => !o) || !explanation) return;
+
+      state.mcqs.unshift({
+        id: 'mcq-' + Date.now(),
+        topic,
+        question,
+        options,
+        correct,
+        explanation
+      });
+
+      saveData();
+      e.target.reset();
+      renderAdminView();
+      showToast('Question added to Practice Quiz & Mock Test!', 'success');
+    }
+
+    function deleteItem(type, id) {
+      showConfirmModal(
+        'Delete Item?',
+        'Are you sure you want to remove this entry? It will immediately disappear from the student portal.',
+        () => {
+          if (type === 'note') state.notes = state.notes.filter(i => i.id !== id);
+          if (type === 'trans') state.translations = state.translations.filter(i => i.id !== id);
+          if (type === 'mcq') state.mcqs = state.mcqs.filter(i => i.id !== id);
+          saveData();
+          renderAdminView();
+          showToast('Item deleted successfully.', 'info');
+        }
+      );
+    }
+
+    function confirmResetDefaults() {
+      showConfirmModal(
+        'Reset All Content to Defaults?',
+        'This will restore the original curated Grammar Notes, Oxford Translations, and MCQs, removing any custom additions.',
+        () => {
+          state.notes = [...DEFAULT_GRAMMAR_NOTES];
+          state.translations = [...DEFAULT_TRANSLATIONS];
+          state.mcqs = [...DEFAULT_MCQS];
+          saveData();
+          renderAdminView();
+          showToast('All content restored to default library.', 'success');
+        }
+      );
+    }
+
+    function renderAdminLists() {
+      // Notes list
+      document.getElementById('admin-list-notes').innerHTML = state.notes.map(n => `
+        <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/70 flex items-start justify-between gap-3">
+          <div>
+            <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-emerald-100 text-emerald-800">${escapeHTML(n.category)}</span>
+            <h4 class="font-bold text-navy-900 text-sm mt-1">${escapeHTML(n.title)}</h4>
+            <p class="text-xs text-slate-500 font-mono mt-0.5">${escapeHTML(n.formula)}</p>
+          </div>
+          <button onclick="deleteItem('note', '${n.id}')" class="p-2 rounded-lg text-rose-600 hover:bg-rose-100 transition shrink-0" title="Delete Note">
+            <i class="fa-solid fa-trash-can"></i>
+          </button>
+        </div>
+      `).join('');
+
+      // Translations list
+      document.getElementById('admin-list-trans').innerHTML = state.translations.map(t => `
+        <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/70 flex items-start justify-between gap-3">
+          <div>
+            <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-amber-100 text-amber-800">${escapeHTML(t.category)}</span>
+            <p class="font-bold text-navy-900 text-sm mt-1">${escapeHTML(t.source)}</p>
+            <p class="text-xs text-emerald-700 font-semibold mt-0.5">→ ${escapeHTML(t.english)}</p>
+          </div>
+          <button onclick="deleteItem('trans', '${t.id}')" class="p-2 rounded-lg text-rose-600 hover:bg-rose-100 transition shrink-0" title="Delete Exercise">
+            <i class="fa-solid fa-trash-can"></i>
+          </button>
+        </div>
+      `).join('');
+
+      // MCQs list
+      const letters = ['A', 'B', 'C', 'D'];
+      document.getElementById('admin-list-mcqs').innerHTML = state.mcqs.map(q => `
+        <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/70 flex items-start justify-between gap-3">
+          <div>
+            <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-blue-100 text-blue-800">${escapeHTML(q.topic)}</span>
+            <p class="font-bold text-navy-900 text-sm mt-1">${escapeHTML(q.question)}</p>
+            <p class="text-xs text-emerald-700 font-semibold mt-0.5">Ans: (${letters[q.correct]}) ${escapeHTML(q.options[q.correct])}</p>
+          </div>
+          <button onclick="deleteItem('mcq', '${q.id}')" class="p-2 rounded-lg text-rose-600 hover:bg-rose-100 transition shrink-0" title="Delete Question">
+            <i class="fa-solid fa-trash-can"></i>
+          </button>
+        </div>
+      `).join('');
+    }
+
+    /* ==========================================================================
+       10. INITIALIZE APPLICATION ON LOAD
+       ========================================================================== */
+    window.addEventListener('DOMContentLoaded', () => {
+      loadData();
+      updateGlobalStats();
+      navigate('home');
+    });
+  </script>
+</body>
+</html>
